@@ -205,10 +205,10 @@ class Song
 		try{
 			var jsonParse = Json.parse(rawJson);
 			var swagShit:SwagSong;
-			if (jsonParse.song == null) {
-				swagShit = cast jsonParse;//psych v1 chart
-			} else {
+			if (jsonParse.song != null && !Std.isOfType(jsonParse.song, String)) {
 				swagShit = cast jsonParse.song;
+			} else {
+				swagShit = jsonParse;
 			}
 			swagShit.validScore = true;
 			return swagShit;

@@ -2385,9 +2385,9 @@ class PlayState extends MusicBeatState
 		if(ret != FunkinLua.Function_Stop) {
 			if (skipCountdown || startOnTime > 0) skipArrowStartTween = true;
 			if (gamemode != "bothside") {
-				generateStaticArrows(0);
+				generateStaticArrows(0, !isStoryMode && !skipArrowStartTween);
 			}
-			generateStaticArrows(1);
+			generateStaticArrows(1, !isStoryMode && !skipArrowStartTween);
 			if (playerStrums.length > 0) {
 				for (i in 0...playerStrums.length) {
 					setOnLuas('defaultPlayerStrumX' + i, playerStrums.members[i].x);
@@ -3109,7 +3109,7 @@ class PlayState extends MusicBeatState
 					babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
 				}
 				babyArrow.downScroll = ClientPrefs.downScroll;
-				if (!isStoryMode && !skipArrowStartTween && t)
+				if (t)
 				{
 					babyArrow.alpha = 0;
 					if (oldTransitionNotes) {
@@ -3138,7 +3138,7 @@ class PlayState extends MusicBeatState
 						babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
 					}
 					babyArrow.downScroll = ClientPrefs.downScroll;
-					if (!isStoryMode && !skipArrowStartTween && t)
+					if (t)
 					{
 						babyArrow.alpha = 0;
 						if (oldTransitionNotes) {
@@ -3171,7 +3171,7 @@ class PlayState extends MusicBeatState
 						babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
 					}
 					babyArrow.downScroll = ClientPrefs.downScroll;
-					if (!isStoryMode && !skipArrowStartTween && t)
+					if (t)
 					{
 						babyArrow.alpha = 0;
 						if (oldTransitionNotes) {
@@ -3210,7 +3210,7 @@ class PlayState extends MusicBeatState
 					if (isSecOpt) {
 						babyArrow.y -= strumYOffsetSecondOpt;
 					}
-					if (!isStoryMode && !skipArrowStartTween && t)
+					if (t)
 					{
 						babyArrow.alpha = 0;
 						if (oldTransitionNotes) {
@@ -3244,7 +3244,7 @@ class PlayState extends MusicBeatState
 						}
 						babyArrow.downScroll = ClientPrefs.downScroll;
 						babyArrow.y += strumYOffsetSecondOpt;
-						if (!isStoryMode && !skipArrowStartTween && t)
+						if (t)
 						{
 							babyArrow.alpha = 0;
 							if (oldTransitionNotes) {
@@ -3278,7 +3278,7 @@ class PlayState extends MusicBeatState
 						babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
 					}
 					babyArrow.downScroll = ClientPrefs.downScroll;
-					if (!isStoryMode && !skipArrowStartTween && t)
+					if (t)
 					{
 						babyArrow.alpha = 0;
 						if (oldTransitionNotes) {
