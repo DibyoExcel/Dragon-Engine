@@ -88,6 +88,13 @@ class EKUtil {
         }
         return copyArray;
     }
+
+    public static function getColorIndex(data:Int):Int {
+        var mania = getCurrentMania()-1;
+        var getIndex = noteAnimIndex[mania];
+        var index = getIndex[data % getIndex.length];
+        return index;
+    }
     private static function set_colArray(value:Array<String>):Array<String> {
         if (colArray != value) {
             if (value == null || value.length < 1) value = ['purple', 'blue', 'green', 'red', 'space', 'yellow', 'purplealt', 'redalt', 'bluealt'];

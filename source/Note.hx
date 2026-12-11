@@ -294,9 +294,6 @@ class Note extends FlxSprite
 	public var attachStrum:Bool = true;
 	public var strumNote:StrumNote = null;//current notes being attach to strum note(will null if not attach)
 	//end strum attach
-	//opponent rating
-	public var opponentRating:Bool = false;//whether this note give rating to opponent when hit
-	//end opponent rating
 	//copy thing
 	public var copyFlipY:Bool = false;//for auto flip when use between downscroll and upscroll
 	public var copyDirection:Bool = true;//attach direction from strums
@@ -416,20 +413,6 @@ class Note extends FlxSprite
 	//idk why i set default to 2000 but it didt affected that much
 	public var distanceX:Float = 2000;
 	public var distanceY:Float = 2000;
-	//shifter(inspired from CN Takeover and Vs Omega V2 mods)
-	public var shifterStrength:Float = 0;//how much strength shifter mult(0=disable, more big value more big value for 'shifterEndDistance' and more lower value to 'shifterRangeMove')
-	public var startPosShifter:String = '';//start pos shifter(for customStrums)
-	public var shifterX:Bool = true;////should x strum will shifter
-	public var shifterY:Bool = true;////should y strums will shifter
-	public var shifterAngle:Bool = true;////should angle will shifter
-	public var shifterDirection:Bool = true;////should direction will shifter
-	public var shifterAlpha:Bool = true;////should alpha will shifter
-	public var shifterDownScroll:Bool = true;//should downScroll/upScroll will shifter
-	public var shifterFlipY:Bool = true;//should flipY will shifter?
-	public var shifterScale:Bool = true;//should scale wil shifter?
-	public var shifterEase:String = 'quadInOut';//ease tween type for shifter(same like tweeen in lua)
-	public var shifterEndDistance:Float = 40; //how much distance shifter end before touching strums(more big value more range before hit strum)
-	public var shiferRangeMove:Float=1;//how much movement speed shifter do(more big value more slower it get and more wider)
 	public var comboTexture(default, set):String = null;//overwrite combo texture
 	public var numTexture(default, set):String = null;//overwrite combo number texture
 	public var downScrollOffset:Float = 0;//offset Y for Downscroll animation
@@ -692,8 +675,6 @@ class Note extends FlxSprite
 					canFreeze = true;
 				case 'Second Opponent'://only work if 2nd opponent mode is active
 					secondOpponent = true;
-				case 'Shifter':
-					shifterStrength = 1;
 			}
 			noteType = value;
 		}
@@ -738,9 +719,8 @@ class Note extends FlxSprite
 		if (!isSustainNote) //i think still need this to prevent crash(idk why)
 			{ // Doing this 'if' check to fix the warnings on Senpai songs
 			var animToPlay:String = '';
-			var mania = EKUtil.getCurrentMania();
-			var indexTarget = EKUtil.noteAnimIndex[mania-1];
-			animToPlay = EKUtil.colArray[indexTarget[noteData % indexTarget.length] % EKUtil.colArray.length];
+			var animIndex = EKUtil.getColorIndex(noteData) % EKUtil.colArray.length;
+			animToPlay = EKUtil.colArray[animIndex];
 			var animName = animationDownScrollHandle(animToPlay + 'Scroll');
 			animation.play(animName);
 		}
@@ -759,9 +739,8 @@ class Note extends FlxSprite
 			copyAngle = false;
 			copyScaleY = false;
 			copyFlipY = true;
-			var mania = EKUtil.getCurrentMania();
-			var indexTarget = EKUtil.noteAnimIndex[mania-1];
-			var animToPlay = EKUtil.colArray[indexTarget[noteData % indexTarget.length] % EKUtil.colArray.length];
+			var animIndex = EKUtil.getColorIndex(noteData) % EKUtil.colArray.length;
+			var animToPlay = EKUtil.colArray[animIndex];
 			var animName = animationDownScrollHandle(animToPlay + (tail ? 'holdend' : 'hold'));
 			animation.play(animName);
 
@@ -916,27 +895,43 @@ class Note extends FlxSprite
 	function loadNoteAnims()
 	{
 		var specialAnim = CoolUtil.addSpecialAnimation;
-		for (i in 0...EKUtil.colArray.length) {//i just want it adaptive to when change noteData
+		var keyCount = EKUtil.colArray.length;
+		if (noteData > -1) {
+			var animIndex = EKUtil.getColorIndex(noteData) % keyCount;
 			var colorDef = EKUtil.defaultCol.toLowerCase();
-			specialAnim(this, EKUtil.colArray[i] + 'Scroll', EKUtil.colArray[i] + '0', colorDef + '0');
-			specialAnim(this, 'purpleholdend', 'pruple end hold0', colorDef + ' hold end0'); // ?????
-			specialAnim(this, EKUtil.colArray[i] + 'holdend', EKUtil.colArray[i] + ' hold end0', colorDef + ' hold end0');
-			specialAnim(this, EKUtil.colArray[i] + 'hold', EKUtil.colArray[i] + ' hold piece0', colorDef + ' hold piece0');
-			specialAnim(this, EKUtil.colArray[i] + 'Scroll_down', EKUtil.colArray[i] + '_DownScroll0', colorDef + '_DownScroll0');
-			specialAnim(this, 'purpleholdend_down', 'pruple end hold_DownScroll0', colorDef + ' hold end_DownScroll0'); // ?????
-			specialAnim(this, EKUtil.colArray[i] + 'holdend_down', EKUtil.colArray[i] + ' hold end_DownScroll0', colorDef + ' hold end_DownScroll0');
-			specialAnim(this, EKUtil.colArray[i] + 'hold_down', EKUtil.colArray[i] + ' hold piece_DownScroll0', colorDef + ' hold piece_DownScroll0');
+			var colGet = EKUtil.colArray[animIndex];
+			if (!isSustainNote) {
+				specialAnim(this, colGet + 'Scroll', colGet + '0', colorDef + '0');
+				specialAnim(this, colGet + 'Scroll_down', colGet + '_DownScroll0', colorDef + '_DownScroll0');
+			} else if (sustainTail) {
+				if (colGet.toLowerCase() == 'purple') {//dont ask why this exist is not even by me
+					specialAnim(this, 'purpleholdend', 'pruple end hold0', colorDef + ' hold end0'); // ?????
+					specialAnim(this, 'purpleholdend_down', 'pruple end hold_DownScroll0', colorDef + ' hold end_DownScroll0'); // ?????
+				}
+				specialAnim(this, colGet + 'holdend', colGet + ' hold end0', colorDef + ' hold end0');
+				specialAnim(this, colGet + 'holdend_down', colGet + ' hold end_DownScroll0', colorDef + ' hold end_DownScroll0');
+			} else {
+				specialAnim(this, colGet + 'hold', colGet + ' hold piece0', colorDef + ' hold piece0');
+				specialAnim(this, colGet + 'hold_down', colGet + ' hold piece_DownScroll0', colorDef + ' hold piece_DownScroll0');
+			}
 		}
-
 	}
 
 	function loadPixelNoteAnims()
 	{
 		var keyCount = EKUtil.colArray.length;
-		for (i in 0...keyCount) {//i just want it adaptive to when change noteData
-			animation.add(EKUtil.colArray[i] + 'Scroll', [i + keyCount]);
-			animation.add(EKUtil.colArray[i] + 'holdend', [i + keyCount]);
-			animation.add(EKUtil.colArray[i] + 'hold', [i]);
+		//way to optimized change notes(i guess)
+		//ok i found this optimized than load all animations shit and just load current noteData only
+		//even better each state
+		if (noteData > -1) {
+			var animIndex = EKUtil.getColorIndex(noteData) % keyCount;
+			if (!isSustainNote) {
+				animation.add(EKUtil.colArray[animIndex] + 'Scroll', [animIndex + keyCount]);
+			} else if (sustainTail) {
+				animation.add(EKUtil.colArray[animIndex] + 'holdend', [animIndex + keyCount]);
+			} else {
+				animation.add(EKUtil.colArray[animIndex] + 'hold', [animIndex]);
+			}
 		}
 	}
 
@@ -1039,13 +1034,12 @@ class Note extends FlxSprite
 		return value;
 	}
 	private function set_noteData(value:Int):Int {
-		if (noteData != value) {
+		if (noteData != value && value >= 0) {
 			noteData = value;
 			//info: the color swap not work when change noteData midgame, so dont blame at me, lol
-			var animToPlay:String = '';
-			var mania = EKUtil.getCurrentMania();
-			var indexTarget = EKUtil.noteAnimIndex[mania-1];
-			animToPlay = EKUtil.colArray[indexTarget[noteData % indexTarget.length] % EKUtil.colArray.length];
+			reloadNoteSkin();
+			var animIndex = EKUtil.getColorIndex(noteData) % EKUtil.colArray.length;
+			var animToPlay:String = EKUtil.colArray[animIndex];
 			if (!isSustainNote) {
 				animation.play(animationDownScrollHandle(animToPlay + 'Scroll'));
 			} else {
@@ -1503,23 +1497,13 @@ class Note extends FlxSprite
 	}
 	private function set_comboTexture(value:String):String {
 		if (value != null && value.length > 0) {
-			try{
-				Paths.getSparrowAtlas(value);
-				comboTexture = value;
-			} catch(e:Dynamic) {
-				value = null;
-			}
+			if (Paths.getSparrowAtlas(value) != null) comboTexture = value; else value = null;
 		}
 		return value;
 	}
 	private function set_numTexture(value:String):String {
 		if (value != null && value.length > 0) {
-			try{
-				Paths.getSparrowAtlas(value);
-				numTexture = value;
-			} catch(e:Dynamic) {
-				value = null;
-			}
+			if (Paths.getSparrowAtlas(value) != null) numTexture = value; else value = null;
 		}
 		return value;
 	}

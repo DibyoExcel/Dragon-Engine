@@ -1,8 +1,8 @@
 package dge.obj.game;
 
 import flixel.FlxSprite;
-using StringTools;
 import dge.backend.EKUtil;
+using StringTools;
 
 class HoldCover extends FlxSprite
 {
@@ -119,11 +119,9 @@ class HoldCover extends FlxSprite
             //trace('test');
         }
         loadAnims(texture);
-        var mania = EKUtil.getCurrentMania();
-        var indexTarget = EKUtil.noteAnimIndex[mania-1];
-        var animIndex = indexTarget[noteData % indexTarget.length];
+        var animIndex = EKUtil.getColorIndex(noteData) % EKUtil.colArray.length;
         // trace(animIndex);
-        playAnim("hold" + (animIndex % 9));
+        playAnim("hold" + animIndex);
     }
     public function playAnim(anim:String) {
         //trace(anim);

@@ -1,21 +1,16 @@
 package;
 
 
-import flixel.graphics.FlxGraphic;
 import flixel.FlxG;
 import flixel.FlxGame;
 import flixel.FlxState;
-import openfl.Assets;
 import openfl.Lib;
-import openfl.display.FPS;
 import dge.frontend.BetterFPSCounter;
 import openfl.display.Sprite;
 import openfl.events.Event;
 import openfl.display.StageScaleMode;
-import flixel.FlxSprite;
 
 //crash handler stuff
-import lime.app.Application;
 #if CRASH_HANDLER
 import openfl.events.UncaughtErrorEvent;
 import dge.states.ErrorState;
@@ -30,7 +25,6 @@ import Discord.DiscordClient;
 #if sys
 import sys.FileSystem;
 import sys.io.File;
-import sys.io.Process;
 #end
 
 #if android
@@ -86,13 +80,6 @@ class Main extends Sprite
 		addChild(new FlxGame(gameWidth, gameHeight, initialState, 1, framerate, framerate, skipSplash, startFullscreen));
 		dge.input.device.KeyboardControls.init();
 		dge.input.device.GamepadControls.init();
-		//still in beta test
-		/*var screenWidth:Int = Lib.current.stage.stageWidth;
-		var screenHeight:Int = Lib.current.stage.stageHeight;
-		var targetHeight:Int = 720;
-		var scale = targetHeight / screenHeight;
-		var targetWidth:Int = Math.round(screenWidth * scale);
-		addChild(new FlxGame(targetWidth, targetHeight, initialState, zoom, framerate, framerate, skipSplash, startFullscreen));*/
 
 		//fpsVar = new FPS(15, 15, 0x00FF00);
 		fpsVar = new BetterFPSCounter(15, 15, 0x00FF00, 0x000000, ClientPrefs.fpsBGAlpha);
@@ -163,24 +150,6 @@ class Main extends Sprite
 			FlxG.sound.destroy();
 		}
 		FlxG.switchState(new ErrorState(errMsg));
-		/*#if android
-		var chunk:Array<String> = errMsg.split('\n');
-		var chunkSize:Int = 5;
-		var arrayChunk:Array<String> = [];
-		var msg:String = '';
-		for (i in 0...chunk.length) {
-			if (i % chunkSize == 0) {
-				arrayChunk.push('');
-			}
-			arrayChunk[Std.int(i/chunkSize)] += chunk[i] + '\n';
-		}
-		for (i in 0...arrayChunk.length) {
-			Application.current.window.alert(arrayChunk[i], "Error! #" + (i+1));
-		}
-		#else
-		Application.current.window.alert(errMsg, "Error!");
-		#end
-		*/
 		#if desktop
 		DiscordClient.shutdown();
 		#end

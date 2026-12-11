@@ -175,23 +175,6 @@ class Song
 			rawJson = rawJson.substr(0, rawJson.length - 1);
 			// LOL GOING THROUGH THE BULLSHIT TO CLEAN IDK WHATS STRANGE
 		}
-
-		// FIX THE CASTING ON WINDOWS/NATIVE
-		// Windows???
-		// trace(songData);
-
-		// trace('LOADED FROM JSON: ' + songData.notes);
-		/* 
-			for (i in 0...songData.notes.length)
-			{
-				trace('LOADED FROM JSON: ' + songData.notes[i].sectionNotes);
-				// songData.notes[i].sectionNotes = songData.notes[i].sectionNotes
-			}
-
-				daNotes = songData.notes;
-				daSong = songData.song;
-				daBpm = songData.bpm; */
-
 		var songJson:Dynamic = parseJSONshit(rawJson);
 		if (songJson == null) return null; //anti crash
 		if(jsonInput != 'events') StageData.loadDirectory(songJson);
@@ -215,39 +198,26 @@ class Song
 		} catch (e:Dynamic) {
 			//FURRY CODER, WTF ARE YOU DOING?!?
 			//the owner blammed at his furry coder beside
-			#if html5
+			var errorMsg = 'Error parsing JSON data. The file may be corrupted or improperly formatted.(' + e + ').';
 			if (FlxG.random.bool(0.1)) {
-				trace('Great someone broke JSON file again, probably a furry infected it. The file may be corrupted or improperly formatted.(' + e + ')');
-			} else {
-				trace('Error parsing JSON data. The file may be corrupted or improperly formatted.(' + e + ')');
+				errorMsg = 'Ewwow pawsing JSON data! >w< The fiwe may be cowwupted ow impwopewwy fowmatted (｡•́︿•̀｡) (' + e + ').';
 			}
-			#else
-			if (FlxG.random.bool(0.1)) {
-				Application.current.window.alert('Great someone broke JSON file again, probably a furry infected it. The file may be corrupted or improperly formatted.(' + e + ')', 'JSON Parse Error');
-			} else {
-				Application.current.window.alert('Error parsing JSON data. The file may be corrupted or improperly formatted.(' + e + ')', 'JSON Parse Error');
-			}
+			#if !html5
+			Application.current.window.alert(errorMsg, 'JSON Parse Error');
 			#end
+			trace(errorMsg);
 		}
 		return null;
 	}
 	public static function missingWarning(path:String) {
-		#if html5
-		if (FlxG.random.bool(0.1)) {
+		var errorMsg = 'Json file not found: ' + path + '.';
+		if (FlxG.random.bool(0.1)){
 			var msg = FlxG.random.getObject(eggs);
-			trace(msg + '(Json file not found: ' + path + ').');
-		} else {
-			trace('Json file not found: ' + path + '.');
+			errorMsg = msg + '(Json file not found: ' + path + ').';
 		}
-		#else
-		if (FlxG.random.bool(0.1)) {
-			var msg = FlxG.random.getObject(eggs);
-			trace(msg + '(Json file not found: ' + path + ').');
-			Application.current.window.alert(msg + ' (Json file not found: ' + path + ').', 'File Not Found');
-		} else {
-			trace('Json file not found: ' + path + '.');
-			Application.current.window.alert('Json file not found: ' + path + '.', 'File Not Found');
-		}
+		#if !html5
+		Application.current.window.alert(errorMsg, 'File Not Found');
 		#end
+		trace(errorMsg);
 	}
 }

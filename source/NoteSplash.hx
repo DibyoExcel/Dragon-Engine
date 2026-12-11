@@ -167,8 +167,7 @@ class NoteSplash extends FlxSprite
 		}
 		loadAnims(texture);
 		var mania = EKUtil.getCurrentMania();
-		var indexTarget = EKUtil.noteAnimIndex[mania-1];
-		var animIndex = indexTarget[note % indexTarget.length];
+		var animIndex = EKUtil.getColorIndex(note) % EKUtil.colArray.length;
 		setGraphicSize(Std.int(width*(scale*(ClientPrefs.strumsize*EKUtil.getNoteScale(mania)))), Std.int(height*(scale*(ClientPrefs.strumsize*EKUtil.getNoteScale(mania)))));
 		setPosition((x + (noteWidth/2)-(width/2))+noteSplashOffsetX, (y + (noteHeight/2))-(height/2)+noteSplashOffsetY);
 		//offset.set(10, 10);//what is this?!?

@@ -146,20 +146,29 @@ class TitleState extends MusicBeatState
 				updateVersion = data.split('\n')[0].trim();
 				var versionArray = updateVersion.split('.');
 				var curVerArray = Application.current.meta.get('version').split('.');
-				if (versionArray.length > curVerArray.length) {
-					while (curVerArray.length < versionArray.length) curVerArray.push('0');
-				} else if (curVerArray.length > versionArray.length) {
-					while (versionArray.length < curVerArray.length) versionArray.push('0');
+
+				var maxLen = versionArray.length > curVerArray.length ? versionArray.length : curVerArray.length;
+				var cmp = 0; // -1 = update available, 0 = equal, 1 = current is newer
+
+				for (i in 0...maxLen) {
+					var remotePart = i < versionArray.length ? Std.parseInt(versionArray[i].trim()) : 0;
+					var localPart = i < curVerArray.length ? Std.parseInt(curVerArray[i].trim()) : 0;
+
+					var r = remotePart != null ? remotePart : 0;
+					var l = localPart != null ? localPart : 0;
+
+					if (l < r) {
+						cmp = -1;
+						break;
+					} else if (l > r) {
+						cmp = 1;
+						break;
+					}
 				}
-				var versionInt = versionArray.join("");
-				var curVer = curVerArray.join("");
-				trace('version online: ' + updateVersion + ', your version: ' + Application.current.meta.get('version'));
-				var intVersionInt = Std.parseInt(versionInt);
-				var intCurVer = Std.parseInt(curVer);
-				if (intCurVer < intVersionInt) {
+				if (cmp < 0) {
 					trace('version aret matching');
 					mustUpdate = true;
-				} else if (intCurVer > intVersionInt) {//when dev joke even though impossible to happen
+				} else if (cmp > 0) {//when dev joke even though impossible to happen
 					trace('i wonder where you get this unrelease version come from... or... are you Dev?');//joke when people get unexisted or too new that official not even release version yet, lol
 					confusedLOL = true;
 				}

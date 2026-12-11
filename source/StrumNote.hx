@@ -193,10 +193,8 @@ class StrumNote extends FlxSprite
 			skin = ClientPrefs.dflnoteskin;
 		}
 		image = skin;
-		var mania = EKUtil.getCurrentMania();
-		var indexTarget = EKUtil.noteAnimIndex[mania-1];
-		var animIndex = indexTarget[noteData % indexTarget.length];
-		var spriteCount = EKUtil.colArray.length;
+		var animIndex = EKUtil.getColorIndex(noteData) % EKUtil.direction.length;
+		var spriteCount = EKUtil.direction.length;
 		if(PlayState.isPixelStage)
 		{
 			loadGraphic(Paths.image('pixelUI/' + image));
@@ -226,19 +224,14 @@ class StrumNote extends FlxSprite
 			} else {
 				frames = Paths.getSparrowAtlas('NOTE_assets');
 			}
-			var direct = EKUtil.direction;
-			for (i in 0...spriteCount) {
-				animation.addByPrefix(EKUtil.colArray[i], 'arrow' + direct[i%direct.length].toUpperCase());
-			}
 			
 			
 			setGraphicSize(Std.int(((width*0.7) * ClientPrefs.strumsize)*EKUtil.getNoteScale(EKUtil.getCurrentMania())));
 			antialiasing = ClientPrefs.globalAntialiasing;
 			
-
-			var mania = EKUtil.getCurrentMania();
-			var indexTarget = EKUtil.noteAnimIndex[mania-1];
-			var animIndex = indexTarget[noteData % indexTarget.length];
+			
+			var direct = EKUtil.direction;
+			var animIndex = EKUtil.getColorIndex(noteData);
 			var directName = direct[animIndex % direct.length].toLowerCase();
 			var xmlName = 'arrow' + directName.toUpperCase();
 			var colorName = EKUtil.colArray[animIndex & EKUtil.colArray.length];

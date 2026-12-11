@@ -91,8 +91,14 @@ import extension.eightsines.EsOrientation;
 
 using StringTools;
 
+typedef SpriteTag = Map<String, ModchartSprite>;
+
+typedef TextTag = Map<String, ModchartText>;
+
 typedef StageLua = {
-	var spriteList:Array<String>;
+
+	var spritesList:SpriteTag;
+	var textsList:TextTag;
 
 	var defaultZoom:Float;
 	var boyfriend:Array<Float>;
@@ -211,7 +217,7 @@ class FunkinLua {
 		set('ratingName', '');
 		set('ratingFC', '');
 		set('version', MainMenuState.psychEngineVersion.trim());
-		set('engineversion', Application.current.meta.get('version'));
+		set('engineversion', Application.current.meta.get('version').trim());
 
 		set('inGameOver', false);
 		set('mustHitSection', false);
@@ -228,7 +234,7 @@ class FunkinLua {
 		set('practice', PlayState.instance.practiceMode);
 		set('healthDrainMult', PlayState.instance.healthDrainMult);
 
-		for (i in 0...EKUtil.colArray.length) {
+		for (i in 0...EKUtil.noteAnimIndex.length) {
 			set('defaultPlayerStrumX' + i, 0);
 			set('defaultPlayerStrumY' + i, 0);
 			set('defaultOpponentStrumX' + i, 0);
@@ -4676,7 +4682,8 @@ class FunkinLua {
 			var game = PlayState.instance;
 			if (game != null && game.customStageMap != null && !game.customStageMap.exists(tag)) {
 				var stageData:StageLua = {
-					spriteList: [],
+					spritesList: new Map<String, ModchartSprite>(),
+					textsList: new Map<String, ModchartText>(),
 					defaultZoom: defaultZoom,
 					boyfriend: [boyfriendX, boyfriendY],
 					opponent: [opponentX, opponentY],
@@ -4706,17 +4713,28 @@ class FunkinLua {
 			var customStageMap = game.customStageMap;
 			var checkSafety = game != null && customStageMap != null;
 			if (checkSafety && customStageMap.exists(tag)) {
-				var arrayList = customStageMap.get(tag).spriteList;
-				if (!arrayList.contains(obj)) arrayList.push(obj);
+				var spr:Dynamic = PlayState.instance.getLuaObject(obj);
+				if (Std.isOfType(spr, ModchartSprite) && spr.wasAdded) {
+					var getMap = customStageMap.get(tag).spritesList;
+					if (!getMap.exists(obj)) getMap.set(obj, spr);
+				} else if (Std.isOfType(spr, ModchartText) && spr.wasAdded) {
+					var getMap = customStageMap.get(tag).textsList;
+					if (!getMap.exists(obj)) getMap.set(obj, spr);
+				} else {
+					luaTrace("Unable Added " + obj + " to " + tag, false, false, FlxColor.RED);
+				}
 			}
 		});
+		//use this before run removeLuaSprite/removeLuaText
 		Lua_helper.add_callback(lua, "removeSpriteFromStage", function(tag:String, obj:String) {
 			var game = PlayState.instance;
 			var customStageMap = game.customStageMap;
 			var checkSafety = game != null && customStageMap != null;
 			if (checkSafety && customStageMap.exists(tag)) {
-				var arrayList = customStageMap.get(tag).spriteList;
-				arrayList.remove(obj);
+				var getMap = customStageMap.get(tag).spritesList;
+				if (getMap.exists(obj)) getMap.remove(obj);
+				var getMap2 = customStageMap.get(tag).textsList;
+				if (getMap2.exists(obj)) getMap2.remove(obj);
 			}
 		});
 		Lua_helper.add_callback(lua, "changeStage", function(stage:String) {
@@ -4725,27 +4743,21 @@ class FunkinLua {
 				var stageMap = game.customStageMap;
 				if (stageMap != null && stageMap.exists(stage)) {
 					for (stageList in stageMap.keys()) {
-						var mapInvisible = stageMap.get(stageList).spriteList;
-						for (sprite in mapInvisible) {
-							var spr:FlxBasic = PlayState.instance.getLuaObject(sprite);
-							if (spr == null) {
-								spr = Reflect.getProperty(getInstance(), sprite);
-							}
-							if (spr != null) {
-								spr.visible = false;
-							}
+						if (stageList == stage) continue;
+						var getStageData = stageMap.get(stageList);
+						for (obj in getStageData.spritesList) {
+							if (obj != null) obj.visible = false;
+						}
+						for (obj in getStageData.textsList) {
+							if (obj != null) obj.visible = false;
 						}
 					}
 					var stageTarget = stageMap.get(stage);
-					var mapVisible = stageTarget.spriteList;
-					for (sprite in mapVisible) {
-						var spr:FlxBasic = PlayState.instance.getLuaObject(sprite);
-						if (spr == null) {
-							spr = Reflect.getProperty(getInstance(), sprite);
-						}
-						if (spr != null) {
-							spr.visible = true;
-						}
+					for (obj in stageTarget.spritesList) {
+						if (obj != null) obj.visible = true;
+					}
+					for (obj in stageTarget.textsList) {
+						if (obj != null) obj.visible = true;
 					}
 					game.defaultCamZoom = stageTarget.defaultZoom;
 					var boy = stageTarget.boyfriend;
@@ -4838,7 +4850,8 @@ class FunkinLua {
 				if (sf.camera_opponent == null) sf.camera_opponent = defSf.camera_opponent;
 				if (sf.camera_girlfriend == null) sf.camera_girlfriend = defSf.camera_girlfriend;
 				var stageData:StageLua = {
-					spriteList: [],
+					spritesList: new Map<String, ModchartSprite>(),
+					textsList: new Map<String, ModchartText>(),
 					defaultZoom: sf.defaultZoom,
 					boyfriend: sf.boyfriend,
 					opponent: sf.opponent,

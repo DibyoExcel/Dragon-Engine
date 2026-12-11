@@ -93,8 +93,7 @@ class ChartingState extends MusicBeatState
 		"Down Scroll",
 		"Up Scroll",
 		"Freeze Note",
-		"Second Opponent",
-		"Shifter"
+		"Second Opponent"
 	];
 	private var noteTypeIntMap:Map<Int, String> = new Map<Int, String>();
 	private var noteTypeMap:Map<String, Null<Int>> = new Map<String, Null<Int>>();
@@ -768,7 +767,7 @@ class ChartingState extends MusicBeatState
 		stepperSpeed.value = _song.speed;
 		stepperSpeed.name = 'song_speed';
 		blockPressWhileTypingOnStepper.push(stepperSpeed);
-		var stepperMania:FlxUINumericStepper = new FlxUINumericStepper(stepperSpeed.x+75, stepperSpeed.y, 1, 4, 1, 9);
+		var stepperMania:FlxUINumericStepper = new FlxUINumericStepper(stepperSpeed.x+75, stepperSpeed.y, 1, 4, 1, EKUtil.noteAnimIndex.length);
 		stepperMania.value = _song.mania;
 		stepperMania.name = 'song_mania';
 		blockPressWhileTypingOnStepper.push(stepperMania);
