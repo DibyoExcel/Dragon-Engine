@@ -165,7 +165,7 @@ class NoteSplash extends FlxSprite
 			noteSplashOffsetOriginX = splashData.offsetOrigin.x;
 			noteSplashOffsetOriginY = splashData.offsetOrigin.y;
 		}
-		loadAnims(texture);
+		loadAnims(texture, note);
 		var mania = EKUtil.getCurrentMania();
 		var animIndex = EKUtil.getColorIndex(note) % EKUtil.colArray.length;
 		setGraphicSize(Std.int(width*(scale*(ClientPrefs.strumsize*EKUtil.getNoteScale(mania)))), Std.int(height*(scale*(ClientPrefs.strumsize*EKUtil.getNoteScale(mania)))));
@@ -174,30 +174,26 @@ class NoteSplash extends FlxSprite
 		
 		var animNum:Int = FlxG.random.int(1, 2);
 		animation.play('note' + animIndex + '-' + animNum, true);
-		if(animation.curAnim != null) animation.curAnim.frameRate = ClientPrefs.fpsStrumAnim + FlxG.random.int(-2, 2);
 		centerOrigin();
 		origin.x += noteSplashOffsetOriginX;
 		origin.y += noteSplashOffsetOriginY;
 	}
 
-	function loadAnims(skin:String) {
+	function loadAnims(skin:String, ?data:Int = 0) {
 		var skins = Paths.getSparrowAtlas(skin);
-		if (skins != null) {
-			frames = skins;
-		} else {
-			frames = Paths.getSparrowAtlas('noteSplashes');
-		}
+		if (skins == null) skins = Paths.getSparrowAtlas('noteSplashes');
+		frames = skins;
 		var col = EKUtil.colArray;
-		for (color in 0...col.length) {
-			for (i in 1...3) {
-				if (note != null && note.getActualDownscroll()) {
-					CoolUtil.addSpecialAnimation(this, "note" + color + '-' + i, 'note splash '+ col[color] + ' ' + i + '_DownScroll', 'note splash '+ col[color] + ' ' + i, false, ClientPrefs.fpsStrumAnim);
-				} else {
-					animation.addByPrefix("note" + color + "-" + i, "note splash " + col[color] + ' ' + i, ClientPrefs.fpsStrumAnim, false);
-				}
-				if (animation != null && !animation.exists("note" + color + '-' + i)) {
-					animation.addByPrefix("note" + color + '-' + i, "note splash " + EKUtil.defaultCol.toLowerCase() + ' ' + i, ClientPrefs.fpsStrumAnim, false);
-				}
+		var animIndex = EKUtil.getColorIndex(data) % col.length;
+		var colorAnim = col[animIndex];
+		for (i in 1...3) {
+			if (note != null && note.getActualDownscroll()) {
+				CoolUtil.addSpecialAnimation(this, "note" + animIndex + '-' + i, 'note splash '+ colorAnim + ' ' + i + '_DownScroll', 'note splash '+ colorAnim + ' ' + i, false, ClientPrefs.fpsStrumAnim);
+			} else {
+				animation.addByPrefix("note" + animIndex + "-" + i, "note splash " + colorAnim + ' ' + i, ClientPrefs.fpsStrumAnim, false);
+			}
+			if (animation != null && !animation.exists("note" + animIndex + '-' + i)) {
+				animation.addByPrefix("note" + animIndex + '-' + i, "note splash " + EKUtil.defaultCol.toLowerCase() + ' ' + i, ClientPrefs.fpsStrumAnim, false);
 			}
 		}
 	}

@@ -1,6 +1,5 @@
 package dge.obj.game;
 
-import flixel.FlxG;
 import flixel.tweens.FlxTween;
 import flixel.FlxSprite;
 
@@ -17,7 +16,7 @@ class ComboSpr extends FlxSprite
         if (texture == null || texture.length < 1) texture = 'comboAtlas';
         reset(0, 0);
         alpha = 1;
-        loadAnims(texture);
+        loadAnims(texture, anim);
         initSize(scale);
         animation.play(anim, true);
         moveSetup(startMult);
@@ -42,20 +41,11 @@ class ComboSpr extends FlxSprite
             tweenAlpha = null;
         }
     }
-    function loadAnims(texture:String) {
-        var fr = Paths.getSparrowAtlas(texture);
-        if (fr != null) {
-            frames = fr;
-        } else {
-            frames = Paths.getSparrowAtlas('comboAtlas');
-        }
-        var list = [ 'combo', 'shit', 'bad', 'good', 'sick' ];
-        for (anim in list) {
-            animation.addByPrefix(anim, anim, 24);
-        }
-        for (num in 0...10) {
-            animation.addByPrefix('num' + num, 'num' + num, 24);
-        }
+    function loadAnims(texture:String, ?anim:String = 'shit') {
+        var fr = Paths.getSparrowAtlas(texture);//are we for real?
+        if (fr == null) fr = Paths.getSparrowAtlas('comboAtlas');
+        frames = fr;
+        animation.addByPrefix(anim, anim, 24);
     }
     function moveSetup(startMult:Float) {
         var playBackSpeed:Float = 1;
@@ -69,14 +59,15 @@ class ComboSpr extends FlxSprite
         });
     }
     public function initSize(scale:Float) {
+        var baseW:Float = frameWidth > 0 ? frameWidth : width;
         if (!PlayState.isPixelStage)
         {
-            setGraphicSize(Std.int(width * scale));
+            setGraphicSize(Std.int(baseW * scale));
             antialiasing = ClientPrefs.globalAntialiasing;
         }
         else
         {
-            setGraphicSize(Std.int(width * PlayState.daPixelZoom * 0.85 * (scale / 0.7)));
+            setGraphicSize(Std.int(baseW * PlayState.daPixelZoom * 0.85 * (scale / 0.7)));
             antialiasing = false;
         }
         updateHitbox();
