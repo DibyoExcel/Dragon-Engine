@@ -462,7 +462,7 @@ class TitleState extends MusicBeatState
 	override function update(elapsed:Float)
 	{
 		#if sys
-		if (FlxG.keys.justPressed.ESCAPE #if android || FlxG.android.justPressed.BACK #end) {
+		if (controls.BACK) {
 			lime.app.Application.current.window.alert('Bye!, see you next time.', 'Dragon Engine');
 			Sys.exit(0);
 		}

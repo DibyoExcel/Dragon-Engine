@@ -384,7 +384,7 @@ class NoteOffsetState extends MusicBeatState
 			updateMode();
 		}
 
-		if(controls.BACK #if android || FlxG.android.justPressed.BACK #end)
+		if(controls.BACK)
 		{
 			if(zoomTween != null) zoomTween.cancel();
 			if(beatTween != null) beatTween.cancel();

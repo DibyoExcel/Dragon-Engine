@@ -273,7 +273,6 @@ class PlayState extends MusicBeatState
 	public var instakillOnMiss:Bool = false;
 	public var cpuControlled:Bool = false;
 	public var healthdrain:Bool = false;
-	public var gamemode:String = "none";
 	public var modcharttype:String = "none";
 	public var multNote:Int = 1;
 	public var practiceMode:Bool = false;
@@ -374,7 +373,7 @@ class PlayState extends MusicBeatState
 	public var colorOrder:Array<Int> = [  ];
 	public var mergeHealthColor(default, set):Bool = false;
 	public var oldTransitionNotes:Bool = false;
-	public var fieldNameAsPlayer(default, set):String = '';//empty as default(auto change the 'playableField' turn into ['value'])
+	public var fieldNameAsPlayer(get, set):String;//empty as default(auto change the 'playableField' turn into ['value'])
 	public var playableField(default, set):Array<String> = [];//empty as default strums/field
 	public var showHintPlayableField:Bool = true;
 	public var hintColorStrums:FlxColor = FlxColor.RED;
@@ -484,7 +483,6 @@ class PlayState extends MusicBeatState
 		practiceMode = ClientPrefs.getGameplaySetting('practice', false);
 		cpuControlled = ClientPrefs.getGameplaySetting('botplay', false);
 		healthdrain = ClientPrefs.getGameplaySetting('healthdrain', false);
-		gamemode = ClientPrefs.getGameplaySetting('gamemode', "none");
 		modcharttype = ClientPrefs.getGameplaySetting('modcharttype', "none");
 		multNote = ClientPrefs.getGameplaySetting('multNote', 1);
 		disableLuaSong = ClientPrefs.getGameplaySetting('disableLuaSong', false);
@@ -1443,19 +1441,6 @@ class PlayState extends MusicBeatState
 		eventPushedMap.clear();
 		eventPushedMap = null;
 
-		#if LUA_ALLOWED
-
-		var luaGamemode:String = Paths.modFolders("gamemode/" + gamemode + ".lua");
-		if (FileSystem.exists(luaGamemode)) {
-			luaArray.push(new FunkinLua(luaGamemode));
-		} else {
-			luaGamemode = Paths.externalPreloadPath("gamemode/" + gamemode + ".lua");
-			if (FileSystem.exists(luaGamemode)) {
-				luaArray.push(new FunkinLua(luaGamemode));
-			}
-		}
-
-		#end
 
 		// SONG SPECIFIC SCRIPTS
 		if (!disableLuaSong) {
@@ -2384,9 +2369,7 @@ class PlayState extends MusicBeatState
 		var ret:Dynamic = callOnLuas('onStartCountdown', [], false);
 		if(ret != FunkinLua.Function_Stop) {
 			if (skipCountdown || startOnTime > 0) skipArrowStartTween = true;
-			if (gamemode != "bothside") {
-				generateStaticArrows(0, !isStoryMode && !skipArrowStartTween);
-			}
+			generateStaticArrows(0, !isStoryMode && !skipArrowStartTween);
 			generateStaticArrows(1, !isStoryMode && !skipArrowStartTween);
 			if (playerStrums.length > 0) {
 				for (i in 0...playerStrums.length) {
@@ -2573,7 +2556,7 @@ class PlayState extends MusicBeatState
 			var daNote:Note = unspawnNotes[i];
 			if(daNote.strumTime - 350 < time)
 			{
-				if (!daNote.mustPress || (daNote.mustPress && daNote.isDad)) camZooming = true;
+				if (!daNote.mustPress) camZooming = true;
 				destroyNote(daNote);
 			}
 			--i;
@@ -2585,7 +2568,7 @@ class PlayState extends MusicBeatState
 			if(daNote.strumTime - 350 < time)
 			{
 				
-				if (!daNote.mustPress || (daNote.mustPress && daNote.isDad)) camZooming = true;
+				if (!daNote.mustPress) camZooming = true;
 				destroyNote(daNote);
 			}
 			--i;
@@ -3102,9 +3085,81 @@ class PlayState extends MusicBeatState
 			if(!ClientPrefs.opponentStrums) targetAlpha = 0;
 		else if(ClientPrefs.middleScroll) targetAlpha = 0.35;
 		}
-		if (gamemode == 'bothside') {
+		//design inspired from RetroSpecter P2 mods
+		if (player == 0) {
 			for (i in 0...maniaCount) {
-				var babyArrow:StrumNote = new StrumNote(((FlxG.width * strumPointMiddle)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, 1);
+				var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, 0);
+				if (modcharttype == 'random flip scroll' || modcharttype == 'random direction scroll ') {
+					babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
+				}
+				babyArrow.downScroll = ClientPrefs.downScroll;
+				if (isSecOpt) {
+					babyArrow.y -= strumYOffsetSecondOpt;
+				}
+				if (t)
+				{
+					babyArrow.alpha = 0;
+					if (oldTransitionNotes) {
+						babyArrow.y += 20;
+						FlxTween.tween(babyArrow, {y: babyArrow.y - 20, alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
+					} else {
+						FlxTween.tween(babyArrow, {alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
+					}
+				}
+				else
+				{
+					babyArrow.alpha = targetAlpha;
+				}
+				if(ClientPrefs.middleScroll)
+				{
+					if(i >= maniaCount/2) { //Up and Right
+						babyArrow.x += FlxG.width * strumMiddleDistanceOpponent;
+					} else {
+						babyArrow.x -= FlxG.width * strumMiddleDistanceOpponent;
+					}
+				}
+				opponentStrums.add(babyArrow);
+				strumLineNotes.add(babyArrow);
+				babyArrow.postAddedToGroup();
+			}
+			if (isSecOpt) {
+				for (i in 0...maniaCount) {
+					var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, 0, true);
+					if (modcharttype == 'random flip scroll' || modcharttype == 'random direction scroll ') {
+						babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
+					}
+					babyArrow.downScroll = ClientPrefs.downScroll;
+					babyArrow.y += strumYOffsetSecondOpt;
+					if (t)
+					{
+						babyArrow.alpha = 0;
+						if (oldTransitionNotes) {
+							babyArrow.y += 20;
+							FlxTween.tween(babyArrow, {y: babyArrow.y - 20, alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
+						} else {
+							FlxTween.tween(babyArrow, {alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
+						}
+					}
+					else
+					{
+						babyArrow.alpha = targetAlpha;
+					}
+					if(ClientPrefs.middleScroll)
+					{
+						if(i >= maniaCount/2) { //Up and Right
+							babyArrow.x += FlxG.width * strumMiddleDistanceGf;
+						} else {
+							babyArrow.x -= FlxG.width * strumMiddleDistanceGf;
+						}
+					}
+					gfStrums.add(babyArrow);
+					strumLineNotes.add(babyArrow);
+					babyArrow.postAddedToGroup();
+				}
+			}
+		} else if (player == 1) {
+			for (i in 0...maniaCount) {
+				var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll ? FlxG.width * strumPointMiddle : FlxG.width*strumPointPlayer)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, 1);
 				if (modcharttype == 'random flip scroll' || modcharttype == 'random direction scroll ') {
 					babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
 				}
@@ -3123,187 +3178,17 @@ class PlayState extends MusicBeatState
 				{
 					babyArrow.alpha = targetAlpha;
 				}
-				opponentStrums.add(babyArrow);
-				if (isSecOpt) gfStrums.add(babyArrow);
+				if(ClientPrefs.middleScroll)
+				{
+					if(i >= maniaCount /2) {
+						babyArrow.x += FlxG.width * strumMiddleDistancePlayer;
+					} else {
+						babyArrow.x -= FlxG.width * strumMiddleDistancePlayer;
+					}
+				}
 				playerStrums.add(babyArrow);
-				bothStrums.add(babyArrow);
 				strumLineNotes.add(babyArrow);
 				babyArrow.postAddedToGroup();
-			}
-		} else if (gamemode == 'opponent') {
-			if (player == 0) {
-				for (i in 0...maniaCount) {
-					var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, 0);
-					if (modcharttype == 'random flip scroll' || modcharttype == 'random direction scroll ') {
-						babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
-					}
-					babyArrow.downScroll = ClientPrefs.downScroll;
-					if (t)
-					{
-						babyArrow.alpha = 0;
-						if (oldTransitionNotes) {
-							babyArrow.y += 20;
-							FlxTween.tween(babyArrow, {y: babyArrow.y - 20, alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-						} else {
-							FlxTween.tween(babyArrow, {alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-						}
-					}
-					else
-					{
-						babyArrow.alpha = targetAlpha;
-					}
-					if(ClientPrefs.middleScroll)
-					{
-						if(i >= maniaCount/2) { //half
-							babyArrow.x += FlxG.width * strumMiddleDistanceOpponent;
-						} else {
-							babyArrow.x -= FlxG.width * strumMiddleDistanceOpponent;
-						}
-					}
-					opponentStrums.add(babyArrow);
-					strumLineNotes.add(babyArrow);
-					babyArrow.postAddedToGroup();
-				}
-			} else if (player == 1) {
-				for (i in 0...maniaCount) {
-					var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointPlayer)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, 1);
-					if (modcharttype == 'random flip scroll' || modcharttype == 'random direction scroll ') {
-						babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
-					}
-					babyArrow.downScroll = ClientPrefs.downScroll;
-					if (t)
-					{
-						babyArrow.alpha = 0;
-						if (oldTransitionNotes) {
-							babyArrow.y += 20;
-							FlxTween.tween(babyArrow, {y: babyArrow.y - 20, alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-						} else {
-							FlxTween.tween(babyArrow, {alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-						}
-					}
-					else
-					{
-						babyArrow.alpha = targetAlpha;
-					}
-					if(ClientPrefs.middleScroll)
-					{
-						if(i >= maniaCount/2) {
-							babyArrow.x += FlxG.width * strumMiddleDistancePlayer;
-						} else {
-							babyArrow.x -= FlxG.width * strumMiddleDistancePlayer;
-						}
-					}
-					playerStrums.add(babyArrow);
-					strumLineNotes.add(babyArrow);
-					babyArrow.postAddedToGroup();
-				}
-			}
-		} else {
-			//default and all gamemode(design inspired from RetroSpecter P2 mods)
-			if (player == 0) {
-				for (i in 0...maniaCount) {
-					var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, 0);
-					if (modcharttype == 'random flip scroll' || modcharttype == 'random direction scroll ') {
-						babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
-					}
-					babyArrow.downScroll = ClientPrefs.downScroll;
-					if (isSecOpt) {
-						babyArrow.y -= strumYOffsetSecondOpt;
-					}
-					if (t)
-					{
-						babyArrow.alpha = 0;
-						if (oldTransitionNotes) {
-							babyArrow.y += 20;
-							FlxTween.tween(babyArrow, {y: babyArrow.y - 20, alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-						} else {
-							FlxTween.tween(babyArrow, {alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-						}
-					}
-					else
-					{
-						babyArrow.alpha = targetAlpha;
-					}
-					if(ClientPrefs.middleScroll)
-					{
-						if(i >= maniaCount/2) { //Up and Right
-							babyArrow.x += FlxG.width * strumMiddleDistanceOpponent;
-						} else {
-							babyArrow.x -= FlxG.width * strumMiddleDistanceOpponent;
-						}
-					}
-					opponentStrums.add(babyArrow);
-					strumLineNotes.add(babyArrow);
-					babyArrow.postAddedToGroup();
-				}
-				if (isSecOpt) {
-					for (i in 0...maniaCount) {
-						var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, 0, true);
-						if (modcharttype == 'random flip scroll' || modcharttype == 'random direction scroll ') {
-							babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
-						}
-						babyArrow.downScroll = ClientPrefs.downScroll;
-						babyArrow.y += strumYOffsetSecondOpt;
-						if (t)
-						{
-							babyArrow.alpha = 0;
-							if (oldTransitionNotes) {
-								babyArrow.y += 20;
-								FlxTween.tween(babyArrow, {y: babyArrow.y - 20, alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-							} else {
-								FlxTween.tween(babyArrow, {alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-							}
-						}
-						else
-						{
-							babyArrow.alpha = targetAlpha;
-						}
-						if(ClientPrefs.middleScroll)
-						{
-							if(i >= maniaCount/2) { //Up and Right
-								babyArrow.x += FlxG.width * strumMiddleDistanceGf;
-							} else {
-								babyArrow.x -= FlxG.width * strumMiddleDistanceGf;
-							}
-						}
-						gfStrums.add(babyArrow);
-						strumLineNotes.add(babyArrow);
-						babyArrow.postAddedToGroup();
-					}
-				}
-			} else if (player == 1) {
-				for (i in 0...maniaCount) {
-					var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointPlayer)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, 1);
-					if (modcharttype == 'random flip scroll' || modcharttype == 'random direction scroll ') {
-						babyArrow.y = (FlxG.height/2)-(babyArrow.height/2);
-					}
-					babyArrow.downScroll = ClientPrefs.downScroll;
-					if (t)
-					{
-						babyArrow.alpha = 0;
-						if (oldTransitionNotes) {
-							babyArrow.y += 20;
-							FlxTween.tween(babyArrow, {y: babyArrow.y - 20, alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-						} else {
-							FlxTween.tween(babyArrow, {alpha: targetAlpha}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-						}
-					}
-					else
-					{
-						babyArrow.alpha = targetAlpha;
-					}
-					if(ClientPrefs.middleScroll)
-					{
-						if(i >= maniaCount /2) {
-							babyArrow.x += FlxG.width * strumMiddleDistancePlayer;
-						} else {
-							babyArrow.x -= FlxG.width * strumMiddleDistancePlayer;
-						}
-					}
-					playerStrums.add(babyArrow);
-					strumLineNotes.add(babyArrow);
-					babyArrow.postAddedToGroup();
-				}
 			}
 		}
 	}
@@ -3700,7 +3585,7 @@ class PlayState extends MusicBeatState
 			botplayTxt.alpha = 1 - Math.sin((Math.PI * botplaySine) / 180);
 		}
 
-		if ((controls.PAUSE #if android || FlxG.android.justReleased.BACK #end #if mobile || pauseButton.justReleased #end) && startedCountdown && canPause)
+		if ((controls.PAUSE #if mobile || pauseButton.justReleased #end) && startedCountdown && canPause)
 		{
 			var ret:Dynamic = callOnLuas('onPause', [], false);
 			if(ret != FunkinLua.Function_Stop) {
@@ -3941,21 +3826,15 @@ class PlayState extends MusicBeatState
 			if(gf != null && gf.animation.curAnim != null && gf.holdTimer > Conductor.stepCrochet * (0.0011 / FlxG.sound.music.pitch) * gf.singDuration && gf.animation.curAnim.name.startsWith('sing')) {
 				gf.dance();
 			}
-			if(!cpuControlled) {
-				keyShit();
-				if(gamemode == 'opponent' && boyfriend != null && boyfriend.animation.curAnim != null && boyfriend.holdTimer > Conductor.stepCrochet * (0.0011 / FlxG.sound.music.pitch) * boyfriend.singDuration && boyfriend.animation.curAnim.name.startsWith('sing')) {
-					boyfriend.dance();
-				}
-				if((gamemode != 'opponent' && gamemode != 'bothside') && dad != null && dad.animation.curAnim != null && dad.holdTimer > Conductor.stepCrochet * (0.0011 / FlxG.sound.music.pitch) * dad.singDuration && dad.animation.curAnim.name.startsWith('sing')) {
-					dad.dance();
-				}
-			} else {
+			if(dad != null && dad.animation.curAnim != null && dad.holdTimer > Conductor.stepCrochet * (0.0011 / FlxG.sound.music.pitch) * dad.singDuration && dad.animation.curAnim.name.startsWith('sing')) {
+				dad.dance();
+			}
+			if(cpuControlled) {
 				if(boyfriend.animation.curAnim != null && boyfriend != null && boyfriend.holdTimer > Conductor.stepCrochet * (0.0011 / FlxG.sound.music.pitch) * boyfriend.singDuration && boyfriend.animation.curAnim.name.startsWith('sing') && !boyfriend.animation.curAnim.name.endsWith('miss')) {
 					boyfriend.dance();
 				}
-				if(dad != null && dad.animation.curAnim != null && dad.holdTimer > Conductor.stepCrochet * (0.0011 / FlxG.sound.music.pitch) * dad.singDuration && dad.animation.curAnim.name.startsWith('sing') && !dad.animation.curAnim.name.endsWith('miss')) {
-					dad.dance();
-				}
+			} else {
+				keyShit();
 				//boyfriend.animation.curAnim.finish();
 			}
 
@@ -3977,14 +3856,14 @@ class PlayState extends MusicBeatState
 					} else {
 						daNote.fieldTarget = '';
 						if(!daNote.mustPress) {
-							if ((daNote.gfNote || daNote.secondOpponent) && isSecOpt && !(gamemode == 'bothside' || gamemode == 'opponent')) {
+							if ((daNote.gfNote || daNote.secondOpponent) && isSecOpt) {
 								strumGroup = gfStrums;
 							} else {
 								strumGroup = opponentStrums;
 							}
 						}
 					} 
-					if (strumGroup != null && (daNote.noteData < strumGroup.length) && daNote.noteData >= 0 && daNote.attachStrum) {//try prevent crash when change gamemode throught script or out ranged noteData:D
+					if (strumGroup != null && (daNote.noteData < strumGroup.length) && daNote.noteData >= 0 && daNote.attachStrum) {
 						actualStrum = strumGroup.members[daNote.noteData];
 						daNote.strumNote = actualStrum;//fuck strum assign
 						//uh
@@ -4097,8 +3976,8 @@ class PlayState extends MusicBeatState
 						if (!daNote.fakeNoHit) {
 
 							var center:Float = strumY + (actualStrum.height * actualStrum.sustainReducePoint);
-							if(actualStrum.sustainReduce && daNote.isSustainNote && (gamemodeManager(daNote) || (!daNote.ignoreNote && !daNote.canFreeze)) &&
-								(!gamemodeManager(daNote) || (daNote.wasGoodHit || (daNote.prevNote.wasGoodHit && (!daNote.canBeHit || cpuControlled)))))
+							if(actualStrum.sustainReduce && daNote.isSustainNote && (daNote.mustPress || (!daNote.ignoreNote && !daNote.canFreeze)) &&
+								(!daNote.mustPress || (daNote.wasGoodHit || (daNote.prevNote.wasGoodHit && (!daNote.canBeHit || cpuControlled)))))
 							{
 								var scaleY = daNote.scale.y * daNote.scaleMult.x;
 								var offsetY = daNote.offset.y * daNote.scaleMult.y;
@@ -4178,17 +4057,10 @@ class PlayState extends MusicBeatState
 					//epic progammer XD
 					var botCanHit = ((daNote.isSustainNote && (daNote.strumTime + daNote.offsetStrumTime) < Conductor.songPosition + (Conductor.safeZoneOffset * daNote.earlyHitMult)) || (!daNote.isSustainNote && ((daNote.strumTime + daNote.offsetStrumTime) <= Conductor.songPosition))) && ((daNote.strumNote != null && !daNote.strumNote.isLocked) || daNote.strumNote == null);//just be sure bot only hit in perfect time :) and also cant miss when lagging like hell.
 					var noteField = (daNote.fieldTarget != null ? daNote.fieldTarget : '');
-					var fieldCheck = (noteField.length > 0 ? (playableField.length > 0 && playableField.indexOf(noteField) != -1) : gamemodeManager(daNote));
+					var fieldCheck = (noteField.length > 0 ? (playableField.length > 0 && playableField.indexOf(noteField) != -1) : daNote.mustPress);
 					var blockHitField = (noteField.length > 0 ? !daNote.blockHit : true);
 					var botP = fieldCheck && !daNote.blockHit;
 					var botO = !fieldCheck && blockHitField;
-					if (gamemode == 'opponent') {
-						botO = !fieldCheck && !daNote.blockHit;
-						botP = fieldCheck && blockHitField;
-					} else if (gamemode == 'bothside') {
-						botO = !fieldCheck && blockHitField;
-						botP = ((fieldCheck && !daNote.blockHit) || !daNote.mustPress);
-					}
 					var botplayHit = botP && (cpuControlled || daNote.autoPress);
 					if (!daNote.ignoreNote && !daNote.canFreeze && botCanHit) {
 						if (botO)
@@ -4208,7 +4080,7 @@ class PlayState extends MusicBeatState
 						if (shouldMiss && fieldCheck) {
 							noteMiss(daNote);
 						}
-						if ((!daNote.hitByOpponent && !daNote.mustPress) || (!daNote.wasGoodHit && daNote.mustPress && daNote.isDad)) {//if opponent lag
+						if ((!daNote.hitByOpponent && !daNote.mustPress)) {//if opponent lag
 							camZooming = true;
 						}
 						callOnLuas('onDespawnNote', [notes.members.indexOf(daNote), daNote.noteData, daNote.noteType, daNote.isSustainNote]);
@@ -4749,12 +4621,6 @@ class PlayState extends MusicBeatState
 						}
 					});
 				}
-				//DGE Control
-			case 'Change Gamemode':
-				if (value1.length < 1 || value1 == null) value1 = 'none';
-				if (value2.length < 1 || value2 == null) value2 = '1';
-				var cool = Std.int(Std.parseFloat(value2));
-				gamemodeChanger(value1, cool == 1);
 
 			case 'Change Second Strums':
 				if (value1.length < 1 || value1 == null) value1 = '1';
@@ -4926,7 +4792,7 @@ class PlayState extends MusicBeatState
 				#if !switch
 				var percent:Float = ratingPercent;
 				if(Math.isNaN(percent)) percent = 0;
-				Highscore.saveScore(SONG.song + (ClientPrefs.gameplaySettings.get('gamemode') == 'none' ? '' : ClientPrefs.gameplaySettings.get('gamemode')), songScore, storyDifficulty, percent);
+				Highscore.saveScore(SONG.song, songScore, storyDifficulty, percent);
 				#end
 			}
 			playbackRate = 1;
@@ -4968,7 +4834,7 @@ class PlayState extends MusicBeatState
 
 						if (SONG.validScore)
 						{
-							Highscore.saveWeekScore(WeekData.getWeekFileName() + (ClientPrefs.gameplaySettings.get('gamemode') == 'none' ? '' : ClientPrefs.gameplaySettings.get('gamemode')), campaignScore, storyDifficulty);
+							Highscore.saveWeekScore(WeekData.getWeekFileName(), campaignScore, storyDifficulty);
 						}
 
 						FlxG.save.data.weekCompleted = StoryMenuState.weekCompleted;
@@ -5278,7 +5144,6 @@ class PlayState extends MusicBeatState
 			{
 				if (playableField.length < 1) {
 					var spr = playerStrums.members[key%playerStrums.length];
-					if (gamemode == 'opponent') spr = opponentStrums.members[key%opponentStrums.length]; else if (gamemode == 'bothside') spr = bothStrums.members[key%bothStrums.length];
 					if(spr != null && !spr.isLocked)
 					{
 						spr.playAnim('pressed');
@@ -5289,7 +5154,6 @@ class PlayState extends MusicBeatState
 						var spr:StrumNote = null;
 						if (field == '') {
 							spr = playerStrums.members[key%playerStrums.length];
-							if (gamemode == 'opponent') spr = opponentStrums.members[key%opponentStrums.length]; else if (gamemode == 'bothside') spr = bothStrums.members[key%bothStrums.length];
 						} else {
 							if (strumGroupMap.exists(field)) {
 								spr = strumGroupMap.get(field).members[key%strumGroupMap.get(field).length];//if field is not empty string, it will be treated as the custom strum field with the same name as the field
@@ -5387,7 +5251,6 @@ class PlayState extends MusicBeatState
 		{
 			if (playableField.length < 1) {
 				var spr = playerStrums.members[key%playerStrums.length];
-				if (gamemode == 'opponent') spr = opponentStrums.members[key%opponentStrums.length]; else if (gamemode == 'bothside') spr = bothStrums.members[key%bothStrums.length];
 				if(spr != null && !spr.isLocked)
 				{
 					spr.playAnim('static');
@@ -5398,7 +5261,6 @@ class PlayState extends MusicBeatState
 					var spr:StrumNote = null;
 					if (field == '') {
 						spr = playerStrums.members[key%playerStrums.length];
-						if (gamemode == 'opponent') spr = opponentStrums.members[key%opponentStrums.length]; else if (gamemode == 'bothside') spr = bothStrums.members[key%bothStrums.length];
 					} else {
 						if (strumGroupMap.exists(field)) {
 							spr = strumGroupMap.get(field).members[key%strumGroupMap.get(field).length];//if field is not empty string, it will be treated as the custom strum field with the same name as the field
@@ -5424,7 +5286,7 @@ class PlayState extends MusicBeatState
 		if (daNote == null) return false;
 		
 		var noteField = (daNote.fieldTarget != null ? daNote.fieldTarget : '');
-		var fieldCheck:Bool = noteField.length > 0 ? (playableField.length > 0 && playableField.indexOf(noteField) != -1) : gamemodeManager(daNote);
+		var fieldCheck:Bool = noteField.length > 0 ? (playableField.length > 0 && playableField.indexOf(noteField) != -1) : daNote.mustPress;
 		var allowedPress = fieldCheck && !daNote.blockHit;
 		if (!daNote.mustPress && noteField.length < 1) allowedPress = fieldCheck && !daNote.ignoreNote;//epic coder
 
@@ -5527,16 +5389,11 @@ class PlayState extends MusicBeatState
 				#end
 			}
 			else { 
-				if (gamemode != 'opponent' && boyfriend.animation.curAnim != null && boyfriend.holdTimer > Conductor.stepCrochet * (0.0011 / FlxG.sound.music.pitch) * boyfriend.singDuration && boyfriend.animation.curAnim.name.startsWith('sing') && !boyfriend.animation.curAnim.name.endsWith('miss'))
+				if (boyfriend.animation.curAnim != null && boyfriend.holdTimer > Conductor.stepCrochet * (0.0011 / FlxG.sound.music.pitch) * boyfriend.singDuration && boyfriend.animation.curAnim.name.startsWith('sing') && !boyfriend.animation.curAnim.name.endsWith('miss'))
 				{
 					boyfriend.dance();
 					//boyfriend.animation.curAnim.finish();
 				}
-				if ((gamemode == 'opponent' || gamemode == 'bothside') && dad.animation.curAnim != null && dad.holdTimer > Conductor.stepCrochet * (0.0011 / FlxG.sound.music.pitch) * dad.singDuration && dad.animation.curAnim.name.startsWith('sing') && !dad.animation.curAnim.name.endsWith('miss'))
-					{
-						dad.dance();
-						//boyfriend.animation.curAnim.finish();
-					}
 			}
 		}
 
@@ -5615,18 +5472,12 @@ class PlayState extends MusicBeatState
 	function noteMiss(daNote:Note):Void { //You didn't hit the key and let it go offscreen, also used by Hurt Notes
 		//Dupe note remove
 		notes.forEachAlive(function(note:Note) {
-			if (daNote != note && (gamemode != 'opponent' ? ((gamemode == "bothside") ?  true : daNote.mustPress) : !daNote.mustPress) && daNote.noteData == note.noteData && daNote.isSustainNote == note.isSustainNote && Math.abs((daNote.strumTime + daNote.offsetStrumTime) - (note.strumTime + note.offsetStrumTime)) < 1) {
+			if (daNote != note && daNote.mustPress && daNote.noteData == note.noteData && daNote.isSustainNote == note.isSustainNote && Math.abs((daNote.strumTime + daNote.offsetStrumTime) - (note.strumTime + note.offsetStrumTime)) < 1) {
 				destroyNote(daNote);
 			}
 		});
 		combo = 0;
-		if (!daNote.mustPress || daNote.isDad) {
-			if (healthdrain) {
-				health += daNote.missHealth * healthLoss;
-			}
-		} else {
-			health -= daNote.missHealth * healthLoss;
-		}
+		health -= daNote.missHealth * healthLoss;
 		
 		if(instakillOnMiss)
 		{
@@ -5643,7 +5494,6 @@ class PlayState extends MusicBeatState
 		totalPlayed++;
 		RecalculateRating(true);
 		var char:Character = boyfriend;
-		if (!daNote.mustPress || daNote.isDad) char = dad;
 		if (daNote.gfNote) char = gf;
 
 		if(char != null && !daNote.noMissAnimation && char.hasMissAnimations)
@@ -5666,7 +5516,6 @@ class PlayState extends MusicBeatState
 	{
 		if(ClientPrefs.ghostTapping) return; //fuck it
 		var char:Character = boyfriend;
-		if (gamemode == 'opponent') char = dad;
 		if (!boyfriend.stunned)
 		{
 			health -= 0.05 * healthLoss;
@@ -5705,30 +5554,23 @@ class PlayState extends MusicBeatState
 			}
 			vocals.volume = 0;
 		}
-		callOnLuas((gamemode == 'opponent' ? 'opponentNoteMissPress' : 'noteMissPress'), [direction]);
+		callOnLuas('noteMissPress', [direction]);
 	}
 
 	function opponentNoteHit(note:Note):Void
 		{
 			if (!note.hitByOpponent && !note.wasGoodHit) {
-				var noteDiff:Float = Math.abs((note.strumTime + note.offsetStrumTime) - Conductor.songPosition + ClientPrefs.ratingOffset);
-				var daRating:Rating = Conductor.judgeNote(note, noteDiff / playbackRate);
 				if (healthdrain) {
-					if (gamemode != "opponent") {
-						if (health > note.hitHealth * healthDrainMult) {
-							health -= note.hitHealth * healthDrainMult;
-						} else {
-							health = 0.001;
-						}
+					if (health > note.hitHealth * healthDrainMult) {
+						health -= note.hitHealth * healthDrainMult;
+					} else {
+						health = 0.001;
 					}
 				}
-				 if (gamemode == "opponent") {
-						health += note.hitHealth * healthDrainMult;
-					}
 				if((!note.noteSplashData.disabled && !note.isSustainNote && !note.fakeNoHit) || note.forceNoteSplash) {
 					spawnNoteSplashOnNote(note, note.mustPress);
 				}
-				if (Paths.formatToSongPath(SONG.song) != 'tutorial' && (!note.mustPress || (note.mustPress && note.isDad)))
+				if (Paths.formatToSongPath(SONG.song) != 'tutorial' && !note.mustPress)
 					camZooming = true;
 				if (!note.noAnimation) {
 					var animToPlay:String = singAnimations[Std.int(Math.abs(note.noteData))];
@@ -5745,13 +5587,8 @@ class PlayState extends MusicBeatState
 							gf.holdTimer = 0;
 						}
 					} else {
-						if (!note.mustPress) {
-							dad.playAnim(animToPlay + animSuffix, true, false, 0, note.isSustainNote);
-							dad.holdTimer = 0;
-						} else {
-							boyfriend.playAnim(animToPlay + animSuffix, true, false, 0, note.isSustainNote);
-							boyfriend.holdTimer = 0;
-						}
+						dad.playAnim(animToPlay + animSuffix, true, false, 0, note.isSustainNote);
+						dad.holdTimer = 0;
 					}
 					if (note.noteType == 'Hey!') {
 						if (note.mustPress) {
@@ -5802,7 +5639,7 @@ class PlayState extends MusicBeatState
 				if (noteField.length > 0) {
 					callOnLuas('fieldNoteHit', [noteField, notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
 				} else {
-					callOnLuas((note.mustPress ? 'goodNoteHit' : 'opponentNoteHit'), [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
+					callOnLuas('opponentNoteHit', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
 				}
 				if (!note.holdCoverData.disabled && ClientPrefs.holdCoverOpt &&  !note.fakeNoHit && note.playStrumAnim) {
 					spawnHoldCover(note);
@@ -5868,7 +5705,7 @@ class PlayState extends MusicBeatState
 				FlxG.sound.play(Paths.sound(note.hitsound), (!note.forceHitsound ? ClientPrefs.hitsoundVolume : 1.0));
 			}
 
-			if(note.hitCausesMiss && gamemode != 'opponent') {
+			if(note.hitCausesMiss) {
 				noteMiss(note);
 				if((!note.noteSplashData.disabled && !note.isSustainNote && !note.fakeNoHit) || note.forceNoteSplash) {
 					spawnNoteSplashOnNote(note, note.mustPress);
@@ -5878,28 +5715,9 @@ class PlayState extends MusicBeatState
 				{
 					switch(note.noteType) {
 						case 'Hurt Note': //Hurt note
-							if (!note.isDad) {
-								if (((gamemode == "bothside") && !note.mustPress) || gamemode == "opponent") {
-									if(dad.animation.exists('hurt')) {
-										dad.playAnim('hurt', true, false, 0, note.isSustainNote);
-										dad.specialAnim = true;
-									} else {
-										if(boyfriend.animation.exists('hurt')) {
-											boyfriend.playAnim('hurt', true, false, 0, note.isSustainNote);
-											boyfriend.specialAnim = true;
-										}
-									}
-								} else {
-									if(boyfriend.animation.exists('hurt')) {
-										boyfriend.playAnim('hurt', true, false, 0, note.isSustainNote);
-										boyfriend.specialAnim = true;
-									} else {
-										if(dad.animation.exists('hurt')) {
-											dad.playAnim('hurt', true, false, 0, note.isSustainNote);
-											dad.specialAnim = true;
-										}
-									}
-								}
+							if(boyfriend.animation.exists('hurt')) {
+								boyfriend.playAnim('hurt', true, false, 0, note.isSustainNote);
+								boyfriend.specialAnim = true;
 							}
 					}
 				}
@@ -5921,22 +5739,8 @@ class PlayState extends MusicBeatState
 				
 				popUpScore(note);
 			}
-			if (!note.mustPress || (note.mustPress && note.isDad)) {
-				if (Paths.formatToSongPath(SONG.song) != 'tutorial')
-					camZooming = true;
-				if (healthdrain) {
-					if (health > note.hitHealth * healthDrainMult) {
-						health -= note.hitHealth * healthDrainMult;
-					} else {
-						health = 0.001;
-					}
-				}
-			} else {
-			}
+			health += note.hitHealth * healthGain;//help
 
-			if (note.mustPress && !note.isDad) {
-				health += note.hitHealth * healthGain;
-			}
 
 			if(!note.noAnimation) {
 				var animToPlay:String = singAnimations[Std.int(Math.abs(note.noteData))];
@@ -5950,38 +5754,20 @@ class PlayState extends MusicBeatState
 				}
 				else
 				{
-					if (!note.isDad) {
-						if (gamemode == 'opponent' || (gamemode == "bothside" && !note.mustPress)) {
-							dad.playAnim(animToPlay + note.animSuffix, true, false, 0, note.isSustainNote);
-							dad.holdTimer = 0;
-						} else {
-							boyfriend.playAnim(animToPlay + note.animSuffix, true, false, 0, note.isSustainNote);
-							boyfriend.holdTimer = 0;
-						}
-					} else {
-						dad.playAnim(animToPlay + note.animSuffix, true, false, 0, note.isSustainNote);
-						dad.holdTimer = 0;
-					}
+					boyfriend.playAnim(animToPlay + note.animSuffix, true, false, 0, note.isSustainNote);
+					boyfriend.holdTimer = 0;
 				}
 
 				if(note.noteType == 'Hey!') {
-					if (!note.isDad && !note.mustPress) {
-						if(boyfriend.animOffsets.exists('hey')) {
-							boyfriend.playAnim('hey', true, false, 0, note.isSustainNote);
-							boyfriend.specialAnim = true;
-							boyfriend.heyTimer = 0.6;
-						}
-						if(gf != null && gf.animOffsets.exists('cheer')) {
-							gf.playAnim('cheer', true);
-							gf.specialAnim = true;
-							gf.heyTimer = 0.6;
-						}
-					} else {
-						if(dad.animOffsets.exists('hey')) {
-							dad.playAnim('hey', true);
-							dad.specialAnim = true;
-							dad.heyTimer = 0.6;
-						}
+					if(boyfriend.animOffsets.exists('hey')) {
+						boyfriend.playAnim('hey', true, false, 0, note.isSustainNote);
+						boyfriend.specialAnim = true;
+						boyfriend.heyTimer = 0.6;
+					}
+					if(gf != null && gf.animOffsets.exists('cheer')) {
+						gf.playAnim('cheer', true);
+						gf.specialAnim = true;
+						gf.heyTimer = 0.6;
 					}
 				}
 			}
@@ -6044,7 +5830,7 @@ class PlayState extends MusicBeatState
 			if (noteField.length > 0) {
 				callOnLuas('fieldNoteHit', [noteField, notes.members.indexOf(note), leData, leType, isSus]);
 			} else {
-				callOnLuas((!note.mustPress || note.isDad ? 'opponentNoteHit' : 'goodNoteHit'), [notes.members.indexOf(note), leData, leType, isSus]);
+				callOnLuas('goodNoteHit', [notes.members.indexOf(note), leData, leType, isSus]);
 			}
 			if (!note.holdCoverData.disabled && ClientPrefs.holdCover && !note.fakeNoHit && note.playStrumAnim) {
 				spawnHoldCover(note);
@@ -6737,12 +6523,8 @@ class PlayState extends MusicBeatState
 					obj = null;
 				}
 				//regenerate strums
-				if (gamemode != "bothside") {
-					generateStaticArrows(0, t2);
-					generateStaticArrows(1, t);
-				} else {
-					generateStaticArrows(1, t);
-				}
+				generateStaticArrows(0, t2);
+				generateStaticArrows(1, t);
 				for (i in 0...playerStrums.length) {
 					setOnLuas('defaultPlayerStrumX' + i, 0);
 					setOnLuas('defaultPlayerStrumY' + i, 0);
@@ -6773,68 +6555,6 @@ class PlayState extends MusicBeatState
 			}
 		}
 	}
-	
-	public function gamemodeChanger(name:String = "none", t:Bool = true):Void {
-		while (opponentStrums.length > 0) {
-			var obj= opponentStrums.members[0];
-			obj.kill();
-			opponentStrums.remove(obj, true);
-			strumLineNotes.remove(obj, true);
-			obj.destroy();
-			obj = null;
-		}
-		while (playerStrums.length > 0) {
-			var obj= playerStrums.members[0];
-			obj.kill();
-			playerStrums.remove(obj, true);
-			strumLineNotes.remove(obj, true);
-			obj.destroy();
-			obj = null;
-		}
-		while (gfStrums.length > 0) {
-			var obj= gfStrums.members[0];
-			obj.kill();
-			gfStrums.remove(obj, true);
-			strumLineNotes.remove(obj, true);
-			obj.destroy();
-			obj = null;
-		}
-		
-		if (gamemode != name) {
-			this.gamemode = name;
-		}
-		if (gamemode != "bothside") {
-			generateStaticArrows(0, t);
-		}
-		generateStaticArrows(1, t);
-		for (i in 0...EKUtil.noteAnimIndex.length) {
-			setOnLuas('defaultPlayerStrumX' + i, 0);
-			setOnLuas('defaultPlayerStrumY' + i, 0);
-			if (playerStrums.length > 0 && i < playerStrums.length) {
-				setOnLuas('defaultPlayerStrumX' + i, playerStrums.members[i].x);
-				setOnLuas('defaultPlayerStrumY' + i, playerStrums.members[i].y-(oldTransitionNotes ? 20 : 0));
-			}
-		}
-		for (i in 0...EKUtil.noteAnimIndex.length) {
-			setOnLuas('defaultOpponentStrumX' + i, 0);
-			setOnLuas('defaultOpponentStrumY' + i, 0);
-			if (opponentStrums.length > 0 && i < opponentStrums.length) {
-				setOnLuas('defaultOpponentStrumX' + i, opponentStrums.members[i].x);
-				setOnLuas('defaultOpponentStrumY' + i, opponentStrums.members[i].y-(oldTransitionNotes ? 20 : 0));//eh
-				//if(ClientPrefs.middleScroll) opponentStrums.members[i].visible = false;
-			}
-		}
-		for (i in 0...EKUtil.noteAnimIndex.length) {
-			setOnLuas('defaultGfStrumX' + i, 0);
-			setOnLuas('defaultGfStrumY' + i, 0);
-			if (gfStrums.length > 0 && i < gfStrums.length) {
-				setOnLuas('defaultGfStrumX' + i, gfStrums.members[i].x);
-				setOnLuas('defaultGfStrumY' + i, gfStrums.members[i].y-(oldTransitionNotes ? 20 : 0));//eh
-				//if(ClientPrefs.middleScroll) gfStrums.members[i].visible = false;
-			}
-		}
-		callOnLuas('onChangeGamemode', [gamemode, t]);
-	}
 	//or more likely playfield
 	public function createStrum(tag:String= '', data:Int = 4, camera:String = 'hud', sfX:Float = 0, sfY:Float = 0, downScroll:Null<Bool> = null, player:Bool = false, gf:Bool = false) {
 		//trace("trigger");
@@ -6864,7 +6584,7 @@ class PlayState extends MusicBeatState
 				
 				//trace("create strums:", tag);
 				for (i in 0...data) {
-					var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-((Note.swagWidth*(Math.min(FlxG.width, 960)/960))*2))+((Note.swagWidth*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, (player ? 1 : 0), gf);
+					var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-((Note.swagWidth*(Math.min(FlxG.width, 960)/960))*2))+((Note.swagWidth*(Math.min(FlxG.width, 960)/960))*i), strumLine.y, i, (player ? 1 : 0), gf);
 					babyArrow.scrollFactor.set(sfX, sfY);
 					babyArrow.downScroll = downScroll;
 					babyArrow.postAddedToGroup();
@@ -7040,18 +6760,6 @@ class PlayState extends MusicBeatState
 		}
 		return privateData;//dont let changes
 	}
-	function gamemodeManager(note:Note):Bool {
-		if (note != null) {
-			if (gamemode == 'opponent') {
-				return !note.mustPress;
-			} else if (gamemode == 'bothside') {
-				return true;
-			} else {
-				return note.mustPress;
-			}
-		} 
-		return false;
-	}
 	public function freezeNote(second:Float = 1, destroy:Bool = true, ?songPos:Float) {
 		if (freezeNoteTimer.exists('freezeNote')) return;
 		if (songPos == null) songPos = Conductor.songPosition;
@@ -7150,6 +6858,10 @@ class PlayState extends MusicBeatState
 		return value;
 	}
 	
+	private function get_fieldNameAsPlayer():String {//for compatible purpose
+		return playableField[0];
+	}
+	
 	private function set_playableField(value:Array<String>):Array<String> {//inspired from mod that have able adding strums or change playfield
 		//damn
 		//hint strums when change playable field
@@ -7164,15 +6876,9 @@ class PlayState extends MusicBeatState
 							if (field == null) continue;
 							if (field == '') {
 								var strumTarget = playerStrums;
-								if (gamemode == 'opponent') strumTarget = opponentStrums;
-								if (gamemode == 'bothside') strumTarget = strumLineNotes;
 								if (strumTarget != null) {
 									for (spr in strumTarget.members) {
-										var oriColor:FlxColor = spr.color;
-										var oriAlpha = spr.alpha;
-										oriColor.alphaFloat = oriAlpha;
-										spr.color = hintColorStrums;
-										FlxTween.color(spr, 1, spr.color, oriColor, {ease: FlxEase.quadOut});
+										spr.fieldHintAlpha = 1;
 									}
 								}
 							} else {
@@ -7182,19 +6888,13 @@ class PlayState extends MusicBeatState
 								}
 								if (strumTarget != null) {
 									for (spr in strumTarget.members) {
-										var oriColor:FlxColor = spr.color;
-										var oriAlpha = spr.alpha;
-										oriColor.alphaFloat = oriAlpha;
-										spr.color = hintColorStrums;
-										FlxTween.color(spr, 1, spr.color, oriColor, {ease: FlxEase.quadOut});
+										spr.fieldHintAlpha = 1;
 									}
 								}
 							}
 						}
 					} else {
 						var strumTarget = playerStrums;
-						if (gamemode == 'opponent') strumTarget = opponentStrums;
-						if (gamemode == 'bothside') strumTarget = strumLineNotes;
 						if (strumTarget != null) {
 							for (spr in strumTarget.members) {
 								var oriColor:FlxColor = spr.color;
@@ -7209,8 +6909,6 @@ class PlayState extends MusicBeatState
 				//reset strum anim when change playable field, because it can cause stuck pressed anim when change while pressing key
 				if (playableField.indexOf('') == -1) {
 					var strumTarget = playerStrums;
-					if (gamemode == 'opponent') strumTarget = opponentStrums;
-					if (gamemode == 'bothside') strumTarget = strumLineNotes;
 					if (strumTarget != null) {
 						for (spr in strumTarget.members) {
 							spr.resetAnim = spr.resetTime;
@@ -7271,100 +6969,56 @@ class PlayState extends MusicBeatState
 		if(ClientPrefs.downScroll) strumLine.y = FlxG.height - (150*(ClientPrefs.strumsize));
 		var maniaCount = EKUtil.getCurrentMania();
 		var maniaScale = EKUtil.getNoteScale(maniaCount);
-		if (gamemode == 'bothside') {
-			if (strumLineNotes != null) {
-				for (i in 0...strumLineNotes.length) {
-					strumLineNotes.members[i].x = ((FlxG.width * strumPointMiddle)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i);
-					if (strumLine != null) {
-						strumLineNotes.members[i].y = strumLine.y;
+		if (opponentStrums != null) {
+			for (i in 0...opponentStrums.length) {
+				opponentStrums.members[i].x = ((ClientPrefs.middleScroll ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i);
+				if (strumLine != null) {
+					opponentStrums.members[i].y = strumLine.y;
+				}
+				if (isSecOpt) {
+					opponentStrums.members[i].y -= strumYOffsetSecondOpt;
+				}
+				if(ClientPrefs.middleScroll)
+				{
+					if(i >= maniaCount/2) { //Up and Right
+						opponentStrums.members[i].x += FlxG.width * strumMiddleDistanceOpponent;
+					} else {
+						opponentStrums.members[i].x -= FlxG.width * strumMiddleDistanceOpponent;
 					}
 				}
 			}
-		} else if (gamemode == 'opponent') {
-			if (opponentStrums != null) {
-				for (i in 0...opponentStrums.length) {
-					opponentStrums.members[i].x = ((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i);
-					if (strumLine != null) {
-						opponentStrums.members[i].y = strumLine.y;
-					}
-					if(ClientPrefs.middleScroll)
-					{
-						if(i >= maniaCount/2) { //Up and Right
-							opponentStrums.members[i].x += FlxG.width * strumMiddleDistanceOpponent;
-						} else {
-							opponentStrums.members[i].x -= FlxG.width * strumMiddleDistanceOpponent;
-						}
+		}
+		if (isSecOpt && gfStrums != null) {
+			for (i in 0...gfStrums.length) {
+				gfStrums.members[i].x = ((ClientPrefs.middleScroll ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i);
+				if (strumLine != null) {
+					gfStrums.members[i].y = strumLine.y;
+				}
+				if (isSecOpt) {
+					gfStrums.members[i].y -= strumYOffsetSecondOpt;
+				}
+				if(ClientPrefs.middleScroll)
+				{
+					if(i >= maniaCount/2) { //Up and Right
+						gfStrums.members[i].x += FlxG.width * strumMiddleDistanceGf;
+					} else {
+						gfStrums.members[i].x -= FlxG.width * strumMiddleDistanceGf;
 					}
 				}
 			}
-			if (playerStrums != null) {
-				for (i in 0...playerStrums.length) {
-					playerStrums.members[i].x = ((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointPlayer)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i);
-					if (strumLine != null) {
-						playerStrums.members[i].y = strumLine.y;
-					}
-					if(ClientPrefs.middleScroll)
-						{
-							if(i >= maniaCount/2) { //Up and Right
-								playerStrums.members[i].x += FlxG.width * strumMiddleDistancePlayer;
-							} else {
-								playerStrums.members[i].x -= FlxG.width * strumMiddleDistancePlayer;
-							}
-						}
+		}
+		if (playerStrums != null) {
+			for (i in 0...playerStrums.length) {
+				playerStrums.members[i].x = ((ClientPrefs.middleScroll ? FlxG.width * strumPointMiddle : FlxG.width*strumPointPlayer)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i);
+				if (strumLine != null) {
+					playerStrums.members[i].y = strumLine.y;
 				}
-			}
-		} else {
-			if (opponentStrums != null) {
-				for (i in 0...opponentStrums.length) {
-					opponentStrums.members[i].x = ((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i);
-					if (strumLine != null) {
-						opponentStrums.members[i].y = strumLine.y;
-					}
-					if (isSecOpt) {
-						opponentStrums.members[i].y -= strumYOffsetSecondOpt;
-					}
-					if(ClientPrefs.middleScroll)
-					{
-						if(i >= maniaCount/2) { //Up and Right
-							opponentStrums.members[i].x += FlxG.width * strumMiddleDistanceOpponent;
-						} else {
-							opponentStrums.members[i].x -= FlxG.width * strumMiddleDistanceOpponent;
-						}
-					}
-				}
-			}
-			if (isSecOpt && gfStrums != null) {
-				for (i in 0...gfStrums.length) {
-					gfStrums.members[i].x = ((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointOpponent)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i);
-					if (strumLine != null) {
-						gfStrums.members[i].y = strumLine.y;
-					}
-					if (isSecOpt) {
-						gfStrums.members[i].y -= strumYOffsetSecondOpt;
-					}
-					if(ClientPrefs.middleScroll)
-					{
-						if(i >= maniaCount/2) { //Up and Right
-							gfStrums.members[i].x += FlxG.width * strumMiddleDistanceGf;
-						} else {
-							gfStrums.members[i].x -= FlxG.width * strumMiddleDistanceGf;
-						}
-					}
-				}
-			}
-			if (playerStrums != null) {
-				for (i in 0...playerStrums.length) {
-					playerStrums.members[i].x = ((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * strumPointMiddle : FlxG.width*strumPointPlayer)-(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*(maniaCount/2)))+(((Note.swagWidth*maniaScale)*(Math.min(FlxG.width, 960)/960))*i);
-					if (strumLine != null) {
-						playerStrums.members[i].y = strumLine.y;
-					}
-					if(ClientPrefs.middleScroll)
-					{
-						if(i > maniaCount/2) { //Up and Right
-							playerStrums.members[i].x += FlxG.width * strumMiddleDistancePlayer;
-						} else {
-							playerStrums.members[i].x -= FlxG.width * strumMiddleDistancePlayer;
-						}
+				if(ClientPrefs.middleScroll)
+				{
+					if(i > maniaCount/2) { //Up and Right
+						playerStrums.members[i].x += FlxG.width * strumMiddleDistancePlayer;
+					} else {
+						playerStrums.members[i].x -= FlxG.width * strumMiddleDistancePlayer;
 					}
 				}
 			}

@@ -136,7 +136,7 @@ class TypedValueSubState extends MusicBeatSubstate
                 FlxG.stage.window.textInputEnabled = true;
             }
             #end
-            if (FlxG.keys.justPressed.ESCAPE #if android || FlxG.android.justPressed.BACK #end) {
+            if (controls.BACK) {
                 FlxG.sound.play(Paths.sound('cancelMenu'));
                 close();
             }

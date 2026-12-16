@@ -261,7 +261,7 @@ class BaseOptionsMenu extends MusicBeatSubstate
 			changeSelection(1);
 		}
 
-		if ((controls.BACK #if android || FlxG.android.justPressed.BACK #end) && !keyBroker) {
+		if (controls.BACK && !keyBroker) {
 			close();
 			FlxG.sound.play(Paths.sound('cancelMenu'));
 		}

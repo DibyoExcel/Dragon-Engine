@@ -3,6 +3,9 @@ package dge.input;
 import dge.input.device.KeyboardControls;
 import dge.input.device.GamepadControls;
 import dge.input.InputState;
+#if android
+import flixel.FlxG;
+#end
 
 class Controls {
     public static var instance:Controls;
@@ -66,7 +69,7 @@ class Controls {
     }
     public var BACK(get, never):Bool;
     inline public function get_BACK():Bool {
-        return checkKey('back', JP);
+        return checkKey('back', JP) #if android || FlxG.android.justReleased.BACK #end;
     }
     public var ACCEPT(get, never):Bool;
     inline public function get_ACCEPT():Bool {
@@ -78,7 +81,7 @@ class Controls {
     }
     public var PAUSE(get, never):Bool;
     inline public function get_PAUSE():Bool {
-        return checkKey('pause', JP);
+        return checkKey('pause', JP) #if android || FlxG.android.justReleased.BACK #end;
     }
     inline public function checkKey(control:String, state:InputState):Bool {
         return KeyboardControls.checkKey(control, state) || GamepadControls.checkButton(control, state);

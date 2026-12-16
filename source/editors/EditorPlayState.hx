@@ -52,7 +52,6 @@ class EditorPlayState extends MusicBeatState
 	public var unspawnNotes:Array<Note> = [];
 
 	//gameplay changer shit
-	public var gamemode:String = "none";
 	public var colorOrder:Array<Int> = [ FlxColor.MAGENTA, FlxColor.CYAN, FlxColor.LIME, FlxColor.RED ];
 
 	var generatedMusic:Bool = false;
@@ -106,7 +105,6 @@ class EditorPlayState extends MusicBeatState
 		CoolUtil.fitBackground(bg);
 		add(bg);
 
-		gamemode = ClientPrefs.getGameplaySetting('gamemode', "none");
 		keysArray = EKUtil.getKeybind();
 		bindArray = EKUtil.getButtonbind();
 		
@@ -390,7 +388,7 @@ class EditorPlayState extends MusicBeatState
 	public var noteKillOffset:Float = 350;
 	public var spawnTime:Float = 2000;
 	override function update(elapsed:Float) {
-		if (FlxG.keys.justPressed.ESCAPE #if android || FlxG.android.justPressed.BACK #end)
+		if (FlxG.keys.justPressed.ESCAPE #if android || FlxG.android.justReleased.BACK #end)
 		{
 			FlxG.sound.music.pause();
 			vocals.pause();
@@ -1188,13 +1186,13 @@ class EditorPlayState extends MusicBeatState
 
 	private function generateStaticArrows(player:Int, t:Bool = true):Void
 		{
-			//default and all gamemode(design inspired from RetroSpecter P2 mods)
+			//(design inspired from RetroSpecter P2 mods)
 			var maniaCount = EKUtil.getCurrentMania();
 			var maniaScale = EKUtil.getNoteScale(maniaCount);
 			var swagWidth = Note.swagWidth * maniaScale;
 			if (player == 0) {
 				for (i in 0...maniaCount) {
-					var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * 0.5 : FlxG.width*0.25)-(swagWidth*(maniaCount/2)))+(swagWidth*i), strumLine.y, i, 0);
+					var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll ? FlxG.width * 0.5 : FlxG.width*0.25)-(swagWidth*(maniaCount/2)))+(swagWidth*i), strumLine.y, i, 0);
 					babyArrow.downScroll = ClientPrefs.downScroll;
 					if (PlayState.SONG.secOpt) {
 						babyArrow.y -= Note.swagWidth/2;
@@ -1213,7 +1211,7 @@ class EditorPlayState extends MusicBeatState
 				}
 				if (PlayState.SONG.secOpt) {
 					for (i in 0...maniaCount) {
-						var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll || gamemode == "bothside" ? FlxG.width * 0.5 : FlxG.width*0.25)-(swagWidth*(maniaCount/2)))+(swagWidth*i), strumLine.y, i, 0, true);
+						var babyArrow:StrumNote = new StrumNote(((ClientPrefs.middleScroll ? FlxG.width * 0.5 : FlxG.width*0.25)-(swagWidth*(maniaCount/2)))+(swagWidth*i), strumLine.y, i, 0, true);
 						babyArrow.downScroll = ClientPrefs.downScroll;
 						babyArrow.y += Note.swagWidth/2;
 						if(ClientPrefs.middleScroll)

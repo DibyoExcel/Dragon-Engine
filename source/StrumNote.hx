@@ -28,7 +28,7 @@ class StrumNote extends FlxSprite
 	public var sustainReducePoint:Float = 0.5;//how height before sustain note cliped(0:top of strum, 1:bottom of strum)
 	public var resetTime:Float = 0.2;//how time to reset to static anim(<=0 is permanent btw)
 	public var classicAnim:Bool = ClientPrefs.classicAnim;//use classic anim behavior
-	public var isLocked:Bool = false;//strums become unpresseable(affected dpending gamemode)(inspired retrospcter p2 chain notes)
+	public var isLocked:Bool = false;//strums become unpresseable(inspired retrospcter p2 chain notes)
 	//fake strum stats (for custom strum, it will use these stats instead of strum stats, if not null)
 	//not anything because kinda odd to put it XD
 	public var fakeStrumX:Null<Float> = null;//override strum stat x to 'this' position x
@@ -38,6 +38,7 @@ class StrumNote extends FlxSprite
 	public var fakeStrumDirection:Null<Float> = null;//override strum stat direction to 'this' direction
 	public var fakeStrumDownScroll:Null<Bool> = null;//override strum stat downScroll to 'this' downScroll
 	// # endregion
+	public var fieldHintAlpha:Float = 0;
 	
 	private function set_texture(value:String):String {
 		if (value == null) {
@@ -79,6 +80,10 @@ class StrumNote extends FlxSprite
 	}
 
 	override function update(elapsed:Float) {
+		if (fieldHintAlpha > 0) {
+			fieldHintAlpha -= elapsed;
+			if (fieldHintAlpha <= 0) fieldHintAlpha = 0;
+		}
 		if(resetAnim > 0) {
 			resetAnim -= elapsed;
 			if(resetAnim <= 0) {
@@ -254,5 +259,20 @@ class StrumNote extends FlxSprite
 	override function get_cameras():Array<FlxCamera>
 	{
 		return _cameras;
+	}
+
+	override function draw() {
+		super.draw();
+		if (fieldHintAlpha > 0) {
+			var alphaOri = alpha;
+			var colorOri = color;
+			alpha = fieldHintAlpha;
+			var colorTarget = 0xFFFF0000;
+			if (PlayState.instance != null) colorTarget = PlayState.instance.hintColorStrums;
+			color = colorTarget;
+			super.draw();
+			alpha = alphaOri;
+			color = colorOri;
+		}
 	}
 }

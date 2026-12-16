@@ -124,7 +124,6 @@ class Note extends FlxSprite
 
 	public var strumTime:Float = 0;
 	public var mustPress(default, set):Bool = false;
-	public var isDad:Bool = false; // For Player play as opponent
 	public var noteData(default, set):Int = 0;//add for adaptive note(not color swap change)
 	public var canBeHit:Bool = false;
 	public var tooLate:Bool = false;

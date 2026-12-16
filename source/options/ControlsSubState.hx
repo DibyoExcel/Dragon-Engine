@@ -191,7 +191,7 @@ class ControlsSubState extends MusicBeatSubstate {
 				changeAlt();
 			}
 
-			if (controls.BACK #if android || FlxG.android.justPressed.BACK #end) {
+			if (controls.BACK) {
 				KeyboardControls.reloadControls();
 				KeyboardControls.saveKeybind();
 				close();

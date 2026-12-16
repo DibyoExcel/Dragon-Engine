@@ -226,7 +226,6 @@ class FunkinLua {
 
 		// Gameplay settings
 		set('healthGainMult', PlayState.instance.healthGain);
-		set('gamemode', PlayState.instance.gamemode);
 		set('healthLossMult', PlayState.instance.healthLoss);
 		set('playbackRate', PlayState.instance.playbackRate);
 		set('instakillOnMiss', PlayState.instance.instakillOnMiss);
@@ -3392,10 +3391,6 @@ class FunkinLua {
 
 		Lua_helper.add_callback(lua, "getResolutionHeight", function() {
 			return Lib.application.window.display.bounds.height;
-		});
-
-		Lua_helper.add_callback(lua, "changeGamemode", function(name:String = "none", transition:Bool = true) {
-			PlayState.instance.gamemodeChanger(name, transition);
 		});
 
 		Lua_helper.add_callback(lua, "changeSongSpeed", function(value:Float, dur:Float = 0, ease:String) {

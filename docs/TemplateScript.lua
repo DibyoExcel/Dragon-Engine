@@ -97,8 +97,6 @@ function opponentNoteHittemp(id, direction, noteType, isSustainNote)
 	-- isSustainNote: If it's a hold note, can be either true or false
 end
 
-function onChangeGamemode(name)---function called when change gamemode throught lua(kinda useless bruh)
-end
 function onChangeOpponent(name)---function called when change 2nd strums throught lua(also kinda useless too)
 end
 
@@ -115,13 +113,6 @@ function noteMiss(id, direction, noteType, isSustainNote)
 	-- Called after the note miss calculations
 	-- Player missed a note by letting it go offscreen
 end
-
-function opponentNoteMiss(id, direction, noteType, isSustainNote)
-	-- Called after the note miss calculations
-	-- Opponent missed a note by letting it go offscreen(most use on Opponent and Bothside mode)
-end
-
-
 
 -- Other function hooks
 function onRecalculateRating()

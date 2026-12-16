@@ -185,7 +185,7 @@ class GamepadControlsSubState extends MusicBeatSubstate {
 				changeAlt();
 			}
 
-			if (controls.BACK #if android || FlxG.android.justPressed.BACK #end) {
+			if (controls.BACK) {
 				GamepadControls.saveButtonbind();
 				close();
 				FlxG.sound.play(Paths.sound('cancelMenu'));

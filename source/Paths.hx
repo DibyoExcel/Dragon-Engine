@@ -45,8 +45,7 @@ class Paths
 		'weeks',
 		'fonts',
 		'scripts',
-		'achievements',
-		'gamemode'
+		'achievements'
 	];
 	#end
 

@@ -19,7 +19,6 @@ import flixel.util.FlxColor;
 import lime.utils.Assets;
 import flixel.FlxSubState;
 import flash.text.TextField;
-import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.util.FlxSave;
 import haxe.Json;
@@ -118,7 +117,7 @@ class PsychOptionsState extends MusicBeatState
 			changeSelection(1);
 		}
 
-		if (controls.BACK #if android || FlxG.android.justPressed.BACK #end) {
+		if (controls.BACK) {
 			FlxG.sound.play(Paths.sound('cancelMenu'));
 			LoadingState.loadAndSwitchState(new options.MainOptionsState());
 		}

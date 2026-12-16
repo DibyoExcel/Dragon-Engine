@@ -131,7 +131,7 @@ class MasterEditorMenu extends MusicBeatState
 		}
 		#end
 
-		if (controls.BACK #if android || FlxG.android.justPressed.BACK #end)
+		if (controls.BACK)
 		{
 			MusicBeatState.switchState(new MainMenuState());
 		}

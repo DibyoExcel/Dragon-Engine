@@ -239,7 +239,7 @@ class CreditsState extends MusicBeatState
 			if((controls.ACCEPT #if mobile || enterButton.justPressed #end) && (creditsStuff[curSelected][3] == null || creditsStuff[curSelected][3].length > 4)) {
 				CoolUtil.browserLoad(creditsStuff[curSelected][3]);
 			}
-			if (controls.BACK #if android || FlxG.android.justPressed.BACK #end)
+			if (controls.BACK)
 			{
 				if(colorTween != null) {
 					colorTween.cancel();

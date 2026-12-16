@@ -117,7 +117,6 @@ class ClientPrefs {
 		'botplay' => false,
 		'opponentplay' => false,
 		'multNote' => 1,
-		'gamemode' => 'none',
 		'modcharttype' => 'none',
 		'disableLuaSong' => false,//Song folder with lua
 	 	'disableLuaScript' => false,//Scripts folder

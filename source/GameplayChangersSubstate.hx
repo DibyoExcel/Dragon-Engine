@@ -46,8 +46,6 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 	private var grpOptions:FlxTypedGroup<Alphabet>;
 	private var checkboxGroup:FlxTypedGroup<CheckboxThingie>;
 	private var grpTexts:FlxTypedGroup<AttachedText>;
-	private var gamemodeMap:Map<String, Int> = [];
-	private var gamemodeArray:Array<String> = [ 'none', 'bothside', 'opponent'];//default
 	#if mobile
 	//mobile
 	private var touch:TouchUtil = new TouchUtil();
@@ -128,9 +126,6 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 		option.displayFormat = '%vX';
 		optionsArray.push(option);
 
-		var option:GameplayOption = new GameplayOption('Game Mode', 'gamemode', 'string', "none", gamemodeArray);//My favorite build in mechanic
-		optionsArray.push(option);//goblog
-
 		var option:GameplayOption = new GameplayOption('Modchart', 'modcharttype', 'string', "none", [ 'none', 'wave note', 'fade note', 'random flip scroll', 'random direction scroll ' ]);//Messing Around with this
 		optionsArray.push(option);
 
@@ -172,37 +167,6 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 	public function new()
 	{
 		super();
-		#if LUA_ALLOWED
-		//i hate this shit
-		var gamemodeThingy:Array<String> = [];
-
-		#if MODS_ALLOWED
-		gamemodeThingy.push(Paths.externalPreloadPath('gamemode/'));
-		gamemodeThingy.push(Paths.mods('gamemode/'));
-		gamemodeThingy.push(Paths.mods(Paths.currentModDirectory + '/gamemode/'));
-		for(mod in Paths.getGlobalMods())
-			gamemodeThingy.push(Paths.mods(mod + '/gamemode/'));
-		#end
-
-		var key:Int = 0;
-
-		for (i in 0...gamemodeThingy.length) {
-			var directory:String =  gamemodeThingy[i];
-			if(FileSystem.exists(directory)) {
-				for (file in FileSystem.readDirectory(directory)) {
-					var path = haxe.io.Path.join([directory, file]);
-					if (!FileSystem.isDirectory(path) && file.endsWith('.lua')) {
-						var fileToCheck:String = file.substr(0, file.length - 4);
-						if (!gamemodeMap.exists(fileToCheck)) {
-							gamemodeArray.push(fileToCheck);
-							gamemodeMap.set(fileToCheck, key);
-							key++;
-						}
-					}
-				}
-			}
-		}
-		#end
 
 		var bg:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xff000000);
 		bg.alpha = 0.5;
@@ -286,7 +250,7 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 			changeSelection(1);
 		}
 
-		if (controls.BACK #if android || FlxG.android.justPressed.BACK #end) {
+		if (controls.BACK) {
 			close();
 			ClientPrefs.saveSettings();
 			FlxG.sound.play(Paths.sound('cancelMenu'));

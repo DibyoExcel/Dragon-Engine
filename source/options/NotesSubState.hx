@@ -236,7 +236,7 @@ class NotesSubState extends MusicBeatSubstate
 			}
 		}
 
-		if ((controls.BACK #if android || FlxG.android.justPressed.BACK #end) || (changingNote && (controls.ACCEPT #if mobile || enterButton.justPressed #end))) {
+		if (controls.BACK || (changingNote && (controls.ACCEPT #if mobile || enterButton.justPressed #end))) {
 			if(!changingNote) {
 				close();
 			} else {

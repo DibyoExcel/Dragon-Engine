@@ -17,7 +17,6 @@ import dge.backend.ALSoftConfig; // Just to make sure DCE doesn't remove this, s
 
 
 #if android
-import flixel.FlxG;
 import lime.app.Application;
 import sys.FileSystem;
 import sys.io.File;
@@ -41,9 +40,9 @@ class DubEnderLoader extends FlxBasePreloader
 		#if android
 		if (!Permissions.hasPermission(Permissions.WRITE_EXTERNAL_STORAGE))
 		{
-			lime.app.Application.current.window.alert('This app required external storage permission.', 'Storage Manager');
+			Application.current.window.alert('This app required external storage permission.', 'Storage Manager');
 			Permissions.requestPermission(Permissions.WRITE_EXTERNAL_STORAGE);
-			lime.app.Application.current.window.alert('Permision Request Pending.(Press OK if done allow)', 'Permision Request');//just prevent crash
+			Application.current.window.alert('Permision Request Pending.(Do Not press OK before permission popup and selecting accept or else will force close).', 'Permision Request');//just prevent crash
 		} 
 		if (Permissions.hasPermission(Permissions.WRITE_EXTERNAL_STORAGE)) {
 			if (!FileSystem.exists(dge.backend.StorageManager.getEngineDir())) {
@@ -80,6 +79,7 @@ class DubEnderLoader extends FlxBasePreloader
 		loadingText.defaultTextFormat = new TextFormat("_sans", Std.int(#if mobile 40 #else 20 #end * ratio), 0xFFFFFF, true);
 		loadingText.text = "Loading...";
 		loadingText.width = stage.stageWidth;
+		loadingText.selectable = false;
 		loadingText.x = 10;
 		loadingText.y = stage.stageHeight - ((40*ratio)+loadingText.textHeight);
 		addChild(loadingText);

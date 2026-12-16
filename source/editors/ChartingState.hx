@@ -118,7 +118,6 @@ class ChartingState extends MusicBeatState
 		['Change Character', "Value 1: Character to change (Dad, BF, GF)\nValue 2: New character's name"],
 		['Change Scroll Speed', "Value 1: Scroll Speed Multiplier (1 is default)\nValue 2: Time it takes to change fully in seconds."],
 		['Set Property', "Value 1: Variable name\nValue 2: New value"],
-		['Change Gamemode', "Value 1: Name of gamemode to change.\nValue 2: transition(1 = true 0 = false)"],
 		['Change Second Strums', "Value 1: should use 2nd strums mode(1 = true 0 = false).\nValue 2: transition(1 is true 0 is false)\n\nexample: \"1, 0\". the first number(1) is a transition for\nplayer side. The second number(0) is a disable\nopponent strums transition"],
 		['Alert', "Value1: content of alert.\nValue2: title of alert."],
 		['Freeze Note', "Freeze the notes on the screen for a duration.\nValue 1: Duration in seconds(Default 1).\nValue 2: Should destroy after freeze (1 = true 0 = false)\n(default 1)."],
@@ -2021,7 +2020,7 @@ class ChartingState extends MusicBeatState
 
 		if (!blockInput)
 		{
-			if (FlxG.keys.justPressed.ESCAPE #if android || FlxG.android.justPressed.BACK #end)
+			if (FlxG.keys.justPressed.ESCAPE #if android || FlxG.android.justReleased.BACK #end)
 			{
 				autosaveSong();
 				LoadingState.loadAndSwitchState(new editors.EditorPlayState(sectionStartTime()));
@@ -3525,7 +3524,7 @@ class ChartingState extends MusicBeatState
 			if (noteType.indexOf('-player') != -1) playerType = true; else if (noteType.indexOf('-opponent') != -1 || noteType == 'GF Sing Force Opponent') playerType = false;
 			if (noteType.indexOf('-gf') != -1) gfType = true;
 		}
-
+		var dataNote = daNoteInfo % mc;
 		var note:Note = new Note(daStrumTime, daNoteInfo % mc, null, null, true, playerType, gfType, noteType);
 		if(daSus != null) { //Common note
 			note.sustainLength = daSus;
@@ -3696,7 +3695,7 @@ class ChartingState extends MusicBeatState
 		var noteDataToCheck:Int = actualNoteData;
 		trace(noteDataToCheck);
 
-		if(note.noteData > -1) //Normal Notes
+		if(noteDataToCheck > -1) //Normal Notes
 		{
 			for (i in _song.notes[curSec].sectionNotes)
 			{
@@ -3720,7 +3719,7 @@ class ChartingState extends MusicBeatState
 						curSelectedNote = null;
 						changeEventSelected();
 					}
-					//FlxG.log.add('FOUND EVIL EVENT');
+					FlxG.log.add('FOUND EVIL EVENT');
 					_song.events.remove(i);
 					break;
 				}
