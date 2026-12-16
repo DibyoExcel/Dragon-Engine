@@ -6897,11 +6897,7 @@ class PlayState extends MusicBeatState
 						var strumTarget = playerStrums;
 						if (strumTarget != null) {
 							for (spr in strumTarget.members) {
-								var oriColor:FlxColor = spr.color;
-								var oriAlpha = spr.alpha;
-								oriColor.alphaFloat = oriAlpha;
-								spr.color = hintColorStrums;
-								FlxTween.color(spr, 1, spr.color, oriColor, {ease: FlxEase.quadOut});
+								spr.fieldHintAlpha = 1;
 							}
 						}
 					}
