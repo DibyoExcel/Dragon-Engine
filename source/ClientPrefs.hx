@@ -1,10 +1,8 @@
 package;
 
 import flixel.FlxG;
-import flixel.util.FlxSave;
 import flixel.input.keyboard.FlxKey;
-import flixel.graphics.FlxGraphic;
-import dge.input.device.KeyboardControls;
+import dge.backend.EKUtil;
 
 class ClientPrefs {
 	//dge setting
@@ -76,17 +74,7 @@ class ClientPrefs {
 	public static var hideHud:Bool = false;
 	public static var noteOffset:Int = 0;
 	//oh shi-
-	public static var arrowHSV:Array<Array<Array<Int>>> = [
-		[[0, 0, 0]],
-		[[0, 0, 0], [0, 0, 0]],
-		[[0, 0, 0], [0, 0, 0], [0, 0, 0]],
-		[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
-		[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
-		[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
-		[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
-		[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
-		[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]
-	];
+	public static var arrowHSV:Array<Array<Array<Int>>> = pyramidArray(null, EKUtil.noteAnimIndex.length);
 	public static var ghostTapping:Bool = true;
 	public static var timeBarType:String = 'Time Left';
 	public static var scoreZoom:Bool = true;
@@ -425,7 +413,7 @@ class ClientPrefs {
 			noteOffset = FlxG.save.data.noteOffset;
 		}
 		if(FlxG.save.data.arrowHSVEK != null) {
-			arrowHSV = FlxG.save.data.arrowHSVEK;
+			arrowHSV = pyramidArray(FlxG.save.data.arrowHSVEK, EKUtil.noteAnimIndex.length);
 		}
 		if(FlxG.save.data.ghostTapping != null) {
 			ghostTapping = FlxG.save.data.ghostTapping;
@@ -513,5 +501,18 @@ class ClientPrefs {
 			len = copiedArray.length;
 		}
 		return copiedArray;
+	}
+	public static function pyramidArray(options:Null<Array<Array<Array<Int>>>>, newRows:Int):Array<Array<Array<Int>>> {
+		if (options == null) options = [];
+		if (options.length < newRows) {
+			for (i in (options.length + 1)...(newRows + 1)) {
+				var group:Array<Array<Int>> = [];
+				for (_ in 0...i) {
+					group.push([0, 0, 0]);
+				}
+				options.push(group);
+			}
+		}
+		return options;
 	}
 }

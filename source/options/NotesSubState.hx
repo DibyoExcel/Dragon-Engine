@@ -34,6 +34,7 @@ using StringTools;
 
 import dge.shaders.ColorSwap;
 import dge.const.GlobalVar;
+import dge.obj.ui.ScrollableSprite;
 
 
 class NotesSubState extends MusicBeatSubstate
@@ -41,16 +42,17 @@ class NotesSubState extends MusicBeatSubstate
 	private static var curSelected:Int = 0;
 	private static var typeSelected:Int = 0;
 	private var grpNumbers:FlxTypedGroup<Alphabet>;
-	private var grpNotes:FlxTypedGroup<FlxSprite>;
+	private var grpNotes:FlxTypedGroup<ScrollableSprite>;
 	private var shaderArray:Array<ColorSwap> = [];
 	var curValue:Float = 0;
 	var holdTime:Float = 0;
 	var nextAccept:Int = 5;
-
+	
 	var blackBG:FlxSprite;
 	var hsbText:Alphabet;
-
+	
 	var posX = 230 + (CoolUtil.getXFrom1280P());
+	var yPos:Float = 275;
 	#if mobile
 	private var touch:TouchUtil = new TouchUtil();
 	private var leftButton:VirtualButton;
@@ -60,11 +62,11 @@ class NotesSubState extends MusicBeatSubstate
 	private var xButton:VirtualButton;
 	#end
 	private var currentMania:Int = 4;
+	var tipText:FlxText;
 	public function new() {
 		super();
 		
 		var indexTarget = EKUtil.noteAnimIndex[currentMania-1];
-		var scale = EKUtil.getNoteScale(currentMania, 4);
 		
 		var gfx = Paths.image(GlobalVar.menuBackground);
 		if (gfx == null) gfx = Paths.image('menuDesat');
@@ -74,31 +76,36 @@ class NotesSubState extends MusicBeatSubstate
 		bg.antialiasing = ClientPrefs.globalAntialiasing;
 		add(bg);
 		
-		blackBG = new FlxSprite(posX - 25).makeGraphic(870, Std.int(200*scale), FlxColor.BLACK);
+		blackBG = new FlxSprite(posX - 25, yPos-25).makeGraphic(870, 200, FlxColor.BLACK);
 		blackBG.alpha = 0.4;
 		add(blackBG);
 
-		grpNotes = new FlxTypedGroup<FlxSprite>();
+		grpNotes = new FlxTypedGroup<ScrollableSprite>();
 		add(grpNotes);
 		grpNumbers = new FlxTypedGroup<Alphabet>();
 		add(grpNumbers);
 		
-		var animations:Array<String> = ['purple0', 'blue0', 'green0', 'red0', 'space0', 'yellow0', 'purplealt0', 'redalt0', 'bluealt0'];
+		var animations:Array<String> = EKUtil.colArray;
 		for (i in 0...currentMania) {
 			var animIndex = indexTarget[i % indexTarget.length];
-			var yPos:Float = ((165*scale) * i) + 35;
 			for (j in 0...3) {
-				var optionText:Alphabet = new Alphabet(posX + (225 * j) + 250, yPos + (50*scale), Std.string(ClientPrefs.arrowHSV[currentMania][i][j]), true);
+				var optionText:Alphabet = new Alphabet(posX + (225 * j) + 250, yPos+45, Std.string(ClientPrefs.arrowHSV[currentMania][i][j]), true);
+				optionText.distancePerItem.y = 165;
+				optionText.distancePerItem.x = 0;
+				optionText.isMenuItem = true;
+				optionText.targetY = i - curSelected;
+				optionText.snapToPosition();
 				grpNumbers.add(optionText);
 			}
 
-			var note:FlxSprite = new FlxSprite(posX, yPos);
+			var note:ScrollableSprite = new ScrollableSprite(posX, yPos-5, 0, 165);
 			note.frames = Paths.getSparrowAtlas(ClientPrefs.dflnoteskin);
-			note.animation.addByPrefix('idle', animations[animIndex]);
+			note.animation.addByPrefix('idle', animations[animIndex] + '0');
 			note.animation.play('idle');
 			note.antialiasing = ClientPrefs.globalAntialiasing;
-			note.scale.set(scale, scale);
 			note.updateHitbox();
+			note.targetY = i - curSelected;
+			note.snapToPosition();
 			grpNotes.add(note);
 
 			var newShader:ColorSwap = new ColorSwap();
@@ -109,7 +116,7 @@ class NotesSubState extends MusicBeatSubstate
 			shaderArray.push(newShader);
 		}
 
-		hsbText = new Alphabet(posX + 560, 0, "Hue    Saturation  Brightness", false);
+		hsbText = new Alphabet(posX + 560, yPos+25, "Hue    Saturation  Brightness", false);
 		hsbText.scaleX = 0.6;
 		hsbText.scaleY = 0.6;
 		add(hsbText);
@@ -134,12 +141,12 @@ class NotesSubState extends MusicBeatSubstate
 		var textBG:FlxSprite = new FlxSprite(0, FlxG.height - 26).makeGraphic(FlxG.width, 26, 0xFF000000);
 		textBG.alpha = 0.6;
 		add(textBG);
-		var leText:String = "Press X to change Key Count.";
+		var leText:String = "Press X to change Key Count.(Current: " + currentMania + ')';
 		var size:Int = 18;
-		var text:FlxText = new FlxText(textBG.x, textBG.y + 4, FlxG.width, leText, size);
-		text.setFormat(Paths.font("vcr.ttf"), size, FlxColor.WHITE, RIGHT);
-		text.scrollFactor.set();
-		add(text);
+		tipText = new FlxText(textBG.x, textBG.y + 4, FlxG.width, leText, size);
+		tipText.setFormat(Paths.font("vcr.ttf"), size, FlxColor.WHITE, RIGHT);
+		tipText.scrollFactor.set();
+		add(tipText);
 
 		changeSelection();
 	}
@@ -182,7 +189,8 @@ class NotesSubState extends MusicBeatSubstate
 			var gamepad = FlxG.gamepads.lastActive;
 			if (FlxG.keys.justPressed.X || (gamepad != null && gamepad.justPressed.X) #if mobile || xButton.justPressed #end) {
 				currentMania += 1;
-				if (currentMania >= 10) currentMania = 1;
+				if (currentMania > EKUtil.noteAnimIndex.length) currentMania = 1;
+				if (tipText != null) tipText.text = "Press X to change Key Count.(Current: " + currentMania + ')';
 				reloadUI();
 			}
 			if (controls.UI_UP_P #if mobile || touch.swipeUp() #end) {
@@ -267,25 +275,27 @@ class NotesSubState extends MusicBeatSubstate
 
 		curValue = ClientPrefs.arrowHSV[currentMania-1][curSelected][typeSelected];
 		updateValue();
-
+		var bsN:Int = 0;
 		for (i in 0...grpNumbers.length) {
 			var item = grpNumbers.members[i];
 			item.alpha = 0.6;
 			if ((curSelected * 3) + typeSelected == i) {
 				item.alpha = 1;
 			}
+			item.targetY = Math.floor(bsN/3) - curSelected;
+			bsN++;
 		}
+		var bs:Int = 0;
 		for (i in 0...grpNotes.length) {
 			var item = grpNotes.members[i];
 			item.alpha = 0.6;
-			var scale = EKUtil.getNoteScale(currentMania, 4);
-			item.scale.set(0.75*scale, 0.75*scale);
+			item.scale.set(0.75, 0.75);
 			if (curSelected == i) {
 				item.alpha = 1;
-				item.scale.set(1*scale, 1*scale);
-				hsbText.y = item.y - 85;
-				blackBG.y = item.y - (25*scale);
+				item.scale.set(1, 1);
 			}
+			item.targetY = bs - curSelected;
+			bs++;
 		}
 		FlxG.sound.play(Paths.sound('scrollMenu'));
 	}
@@ -361,10 +371,6 @@ class NotesSubState extends MusicBeatSubstate
 	}
 	function reloadUI() {
 		//clear ui
-		if (blackBG != null) {
-			remove(blackBG);
-			blackBG.destroy();
-		}
 		while(grpNumbers.members.length > 0) {
 			var item = grpNumbers.members[0];
 			grpNumbers.remove(item, true);
@@ -378,26 +384,27 @@ class NotesSubState extends MusicBeatSubstate
 		shaderArray = [];
 		//readded
 		var indexTarget = EKUtil.noteAnimIndex[currentMania-1];
-		var scale = EKUtil.getNoteScale(currentMania, 4);
-		blackBG = new FlxSprite(posX - 25).makeGraphic(870, Std.int(200*scale), FlxColor.BLACK);
-		blackBG.alpha = 0.4;
-		add(blackBG);
-		var animations:Array<String> = ['purple0', 'blue0', 'green0', 'red0', 'space0', 'yellow0', 'purplealt0', 'redalt0', 'bluealt0'];
+		var animations:Array<String> = EKUtil.colArray;
 		for (i in 0...currentMania) {
 			var animIndex = indexTarget[i % indexTarget.length];
-			var yPos:Float = ((165*scale) * i) + 35;
 			for (j in 0...3) {
-				var optionText:Alphabet = new Alphabet(posX + (225 * j) + 250, yPos + (50*scale), Std.string(ClientPrefs.arrowHSV[currentMania-1][i][j]), true);
+				var optionText:Alphabet = new Alphabet(posX + (225 * j) + 250, yPos + 45, Std.string(ClientPrefs.arrowHSV[currentMania-1][i][j]), true);
+				optionText.distancePerItem.y = 165;
+				optionText.distancePerItem.x = 0;
+				optionText.isMenuItem = true;
+				optionText.targetY = i - curSelected;
+				optionText.snapToPosition();
 				grpNumbers.add(optionText);
 			}
 
-			var note:FlxSprite = new FlxSprite(posX, yPos);
+			var note:ScrollableSprite = new ScrollableSprite(posX, yPos-5, 0, 165);
 			note.frames = Paths.getSparrowAtlas(ClientPrefs.dflnoteskin);
-			note.animation.addByPrefix('idle', animations[animIndex]);
+			note.animation.addByPrefix('idle', animations[animIndex] + '0');
 			note.animation.play('idle');
 			note.antialiasing = ClientPrefs.globalAntialiasing;
-			note.scale.set(scale, scale);
 			note.updateHitbox();
+			note.targetY = i - curSelected;
+			note.snapToPosition();
 			grpNotes.add(note);
 
 			var newShader:ColorSwap = new ColorSwap();

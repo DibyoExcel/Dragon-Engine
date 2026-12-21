@@ -38,7 +38,8 @@ class StrumNote extends FlxSprite
 	public var fakeStrumDirection:Null<Float> = null;//override strum stat direction to 'this' direction
 	public var fakeStrumDownScroll:Null<Bool> = null;//override strum stat downScroll to 'this' downScroll
 	// # endregion
-	public var fieldHintAlpha:Float = 0;
+	public var fieldHintAlpha(default, set):Float = 0;
+	public var fieldHintScale:Float = 0.25;
 	
 	private function set_texture(value:String):String {
 		if (value == null) {
@@ -198,63 +199,57 @@ class StrumNote extends FlxSprite
 			skin = ClientPrefs.dflnoteskin;
 		}
 		image = skin;
-		var animIndex = EKUtil.getColorIndex(noteData) % EKUtil.direction.length;
-		var spriteCount = EKUtil.direction.length;
-		if(PlayState.isPixelStage)
-		{
-			loadGraphic(Paths.image('pixelUI/' + image));
-			width = width / 9;
-			height = height / 5;
-			loadGraphic(Paths.image('pixelUI/' + image), true, Math.floor(width), Math.floor(height));
-
-			antialiasing = false;
-			setGraphicSize(Std.int(((width * PlayState.daPixelZoom)*ClientPrefs.strumsize)*EKUtil.getNoteScale(EKUtil.getCurrentMania())));
-
-			for (i in 0...spriteCount) {
-				animation.add(EKUtil.colArray[i], [i+spriteCount]);
-			}
-			animation.add('static', [animIndex]);
-			animation.add('pressed', [animIndex+spriteCount, animIndex+(spriteCount*2)], (ClientPrefs.fpsStrumAnim)/2, false);
-			animation.add('notes', [animIndex, spriteCount]);
-			animation.add('confirm', [animIndex+(spriteCount*2), animIndex+(spriteCount*3)], ClientPrefs.fpsStrumAnim, false);
+		var pxType = PlayState.isPixelStage;
+		var defaultSkinString = ClientPrefs.dflnoteskin;
+		if (pxType) {
+			image = 'pixelUI/' + image + '-pixel';
+			defaultSkinString = 'pixelUI/' + defaultSkinString + '-pixel';
 		}
-		else
-		{
-			var fr = Paths.getSparrowAtlas(image);
-			var dfr = Paths.getSparrowAtlas(ClientPrefs.dflnoteskin);
-			if (fr != null) {
-				frames = fr;
-			} else if (dfr != null) {
-				frames = dfr;
+		var fr = Paths.getSparrowAtlas(image);
+		var dfr = Paths.getSparrowAtlas(defaultSkinString);
+		if (fr != null) {
+			frames = fr;
+		} else if (dfr != null) {
+			frames = dfr;
+		} else {
+			if (pxType) {
+				frames = Paths.getSparrowAtlas('pixelUI/NOTE_assets-pixel');
 			} else {
 				frames = Paths.getSparrowAtlas('NOTE_assets');
 			}
-			
-			
+		}
+		
+		loadAnims();
+		if (pxType) {
+			setGraphicSize(Std.int(((width * PlayState.daPixelZoom)*ClientPrefs.strumsize)*EKUtil.getNoteScale(EKUtil.getCurrentMania())));
+			antialiasing = false;
+		} else {
 			setGraphicSize(Std.int(((width*0.7) * ClientPrefs.strumsize)*EKUtil.getNoteScale(EKUtil.getCurrentMania())));
 			antialiasing = ClientPrefs.globalAntialiasing;
-			
-			
-			var direct = EKUtil.direction;
-			var animIndex = EKUtil.getColorIndex(noteData);
-			var directName = direct[animIndex % direct.length].toLowerCase();
-			var xmlName = 'arrow' + directName.toUpperCase();
-			var colorName = EKUtil.colArray[animIndex & EKUtil.colArray.length];
-			var addAnim = CoolUtil.addSpecialAnimation;
-			var defaultColor = EKUtil.defaultCol.toLowerCase();
-			var defaultDirection = EKUtil.defaultDirection.toLowerCase();
-			var staticXMLDef = 'arrow' + defaultDirection;
-			addAnim(this, 'static', xmlName + '0',staticXMLDef + '0');
-			addAnim(this, 'pressed', directName + ' press0', defaultDirection + ' press0', false, ClientPrefs.fpsStrumAnim);
-			addAnim(this, 'confirm', directName + ' confirm0', defaultDirection + ' confirm0', false, ClientPrefs.fpsStrumAnim);
-			addAnim(this, 'notes', colorName + '0', defaultColor + '0', true, ClientPrefs.fpsStrumAnim);
-			addAnim(this, 'static_down', xmlName + '_DownScroll0', staticXMLDef + '_DownScroll0');
-			addAnim(this, 'pressed_down', directName + ' press_DownScroll0', defaultDirection + ' press_DownScroll0', false, ClientPrefs.fpsStrumAnim);
-			addAnim(this, 'confirm_down', directName + ' confirm_DownScroll0', defaultDirection + ' confirm_DownScroll0', false, ClientPrefs.fpsStrumAnim);
-			addAnim(this, 'notes_down', colorName + '_DownScroll0', defaultColor + '_DownScroll0', true, ClientPrefs.fpsStrumAnim);
 		}
 		updateHitbox();
 	}
+
+	function loadAnims() {
+		var direct = EKUtil.direction;
+		var animIndex = EKUtil.getColorIndex(noteData);
+		var directName = direct[animIndex % direct.length].toLowerCase();
+		var xmlName = 'arrow' + directName.toUpperCase();
+		var colorName = EKUtil.colArray[animIndex & EKUtil.colArray.length];
+		var addAnim = CoolUtil.addSpecialAnimation;
+		var defaultColor = EKUtil.defaultCol.toLowerCase();
+		var defaultDirection = EKUtil.defaultDirection.toLowerCase();
+		var staticXMLDef = 'arrow' + defaultDirection;
+		addAnim(this, 'static', xmlName + '0',staticXMLDef + '0');
+		addAnim(this, 'pressed', directName + ' press0', defaultDirection + ' press0', false, ClientPrefs.fpsStrumAnim);
+		addAnim(this, 'confirm', directName + ' confirm0', defaultDirection + ' confirm0', false, ClientPrefs.fpsStrumAnim);
+		addAnim(this, 'notes', colorName + '0', defaultColor + '0', true, ClientPrefs.fpsStrumAnim);
+		addAnim(this, 'static_down', xmlName + '_DownScroll0', staticXMLDef + '_DownScroll0');
+		addAnim(this, 'pressed_down', directName + ' press_DownScroll0', defaultDirection + ' press_DownScroll0', false, ClientPrefs.fpsStrumAnim);
+		addAnim(this, 'confirm_down', directName + ' confirm_DownScroll0', defaultDirection + ' confirm_DownScroll0', false, ClientPrefs.fpsStrumAnim);
+		addAnim(this, 'notes_down', colorName + '_DownScroll0', defaultColor + '_DownScroll0', true, ClientPrefs.fpsStrumAnim);
+	}
+	
 	@:noCompletion
 	override function get_cameras():Array<FlxCamera>
 	{
@@ -264,15 +259,27 @@ class StrumNote extends FlxSprite
 	override function draw() {
 		super.draw();
 		if (fieldHintAlpha > 0) {
+			var scaleXM = scaleMult.x;
+			var scaleYM = scaleMult.y;
 			var alphaOri = alpha;
 			var colorOri = color;
-			alpha = fieldHintAlpha;
+			var pop = (fieldHintAlpha*fieldHintScale);
+			scaleMult.set(1 + pop, 1 + pop);
+			alpha = fieldHintAlpha * alphaOri;
 			var colorTarget = 0xFFFF0000;
 			if (PlayState.instance != null) colorTarget = PlayState.instance.hintColorStrums;
 			color = colorTarget;
 			super.draw();
 			alpha = alphaOri;
 			color = colorOri;
+			scaleMult.set(scaleXM, scaleYM);
 		}
+	}
+	function set_fieldHintAlpha(value:Float):Float {
+		if (fieldHintAlpha != value) {
+			value = CoolUtil.boundTo(value, 0, 1);
+			fieldHintAlpha = value;
+		}
+		return value;
 	}
 }

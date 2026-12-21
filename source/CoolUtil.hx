@@ -380,4 +380,13 @@ class CoolUtil
 		var inputIdEnum:FlxGamepadInputID = FlxGamepadInputID.fromString(key.toUpperCase());
 		return inputIdEnum;
 	}
+	public static function clone2DArray(src:Null<Array<Null<Array<String>>>>):Array<Array<String>> {
+		var out:Array<Array<String>> = [];
+		if (src == null) return out;
+	
+		for (row in src) {
+			out.push(row == null ? [] : row.copy());
+		}
+		return out;
+	}
 }

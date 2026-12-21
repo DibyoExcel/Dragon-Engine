@@ -836,43 +836,32 @@ class Note extends FlxSprite
 
 		var lastScaleY:Float = scale.y;
 		var blahblah:String = arraySkin.join('/');
-		var keyCount = EKUtil.colArray.length;
-		if (PlayState.isPixelStage)
-		{
-			if (isSustainNote)
-				{
-				loadGraphic(Paths.image('pixelUI/' + blahblah + 'ENDS'));
-				width = width / keyCount;
-				height = height / 2;
-				originalHeightForCalcs = height;
-				loadGraphic(Paths.image('pixelUI/' + blahblah + 'ENDS'), true, Math.floor(width), Math.floor(height));
-			}
-			else
-			{
-				loadGraphic(Paths.image('pixelUI/' + blahblah));
-				width = width / keyCount;
-				height = height / 5;
-				loadGraphic(Paths.image('pixelUI/' + blahblah), true, Math.floor(width), Math.floor(height));
-			}
-			setGraphicSize(Std.int((width * PlayState.daPixelZoom * ClientPrefs.strumsize)*EKUtil.getNoteScale(EKUtil.getCurrentMania())));
-			loadPixelNoteAnims();
-			antialiasing = false;
-
+		var defaultSkinString = ClientPrefs.dflnoteskin;
+		var pixelType = PlayState.isPixelStage;
+		if (pixelType) {
+			blahblah = 'pixelUI/' + blahblah + '-pixel';
+			defaultSkinString = 'pixelUI/' + defaultSkinString + '-pixel';
 		}
-		else
-		{
-			var fr = Paths.getSparrowAtlas(blahblah);
-			var defaultSkin = Paths.getSparrowAtlas(ClientPrefs.dflnoteskin);
-			if (fr != null) {
-				frames = fr;
-			} else if (defaultSkin != null) {
-				frames = defaultSkin;
+		var fr = Paths.getSparrowAtlas(blahblah);
+		var defaultSkin = Paths.getSparrowAtlas(defaultSkinString);
+		if (fr != null) {
+			frames = fr;
+		} else if (defaultSkin != null) {
+			frames = defaultSkin;
+		} else {
+			if (pixelType) {
+				frames = Paths.getSparrowAtlas('pixelUI/NOTE_assets-pixel');
 			} else {
 				frames = Paths.getSparrowAtlas('NOTE_assets');
 			}
-			loadNoteAnims();
+		}
+		loadNoteAnims();
+		if (!pixelType) {
 			setGraphicSize(Std.int(((width*0.7) * ClientPrefs.strumsize)*EKUtil.getNoteScale(EKUtil.getCurrentMania())));
 			antialiasing = ClientPrefs.globalAntialiasing;
+		} else {
+			setGraphicSize(Std.int((width * PlayState.daPixelZoom * ClientPrefs.strumsize)*EKUtil.getNoteScale(EKUtil.getCurrentMania())));
+			antialiasing = false;
 		}
 		if (isSustainNote)
 		{
@@ -912,24 +901,6 @@ class Note extends FlxSprite
 			} else {
 				specialAnim(this, colGet + 'hold', colGet + ' hold piece0', colorDef + ' hold piece0');
 				specialAnim(this, colGet + 'hold_down', colGet + ' hold piece_DownScroll0', colorDef + ' hold piece_DownScroll0');
-			}
-		}
-	}
-
-	function loadPixelNoteAnims()
-	{
-		var keyCount = EKUtil.colArray.length;
-		//way to optimized change notes(i guess)
-		//ok i found this optimized than load all animations shit and just load current noteData only
-		//even better each state
-		if (noteData > -1) {
-			var animIndex = EKUtil.getColorIndex(noteData) % keyCount;
-			if (!isSustainNote) {
-				animation.add(EKUtil.colArray[animIndex] + 'Scroll', [animIndex + keyCount]);
-			} else if (sustainTail) {
-				animation.add(EKUtil.colArray[animIndex] + 'holdend', [animIndex + keyCount]);
-			} else {
-				animation.add(EKUtil.colArray[animIndex] + 'hold', [animIndex]);
 			}
 		}
 	}
@@ -1033,16 +1004,18 @@ class Note extends FlxSprite
 		return value;
 	}
 	private function set_noteData(value:Int):Int {
-		if (noteData != value && value >= 0) {
+		if (noteData != value) {
 			noteData = value;
-			//info: the color swap not work when change noteData midgame, so dont blame at me, lol
-			reloadNoteSkin();
-			var animIndex = EKUtil.getColorIndex(noteData) % EKUtil.colArray.length;
-			var animToPlay:String = EKUtil.colArray[animIndex];
-			if (!isSustainNote) {
-				animation.play(animationDownScrollHandle(animToPlay + 'Scroll'));
-			} else {
-				animation.play(animationDownScrollHandle(animToPlay + (sustainTail ? 'holdend': 'hold')));
+			if (value >= 0) {
+				//info: the color swap not work when change noteData midgame, so dont blame at me, lol
+				reloadNoteSkin();
+				var animIndex = EKUtil.getColorIndex(noteData) % EKUtil.colArray.length;
+				var animToPlay:String = EKUtil.colArray[animIndex];
+				if (!isSustainNote) {
+					animation.play(animationDownScrollHandle(animToPlay + 'Scroll'));
+				} else {
+					animation.play(animationDownScrollHandle(animToPlay + (sustainTail ? 'holdend': 'hold')));
+				}
 			}
 		}
 		return value;

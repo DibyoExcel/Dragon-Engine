@@ -2,104 +2,214 @@
 <!--
 Created with Funkin Packer v0.1.3 https://neeeoo.github.io/funkin-packer/
 -->
-<TextureAtlas imagePath="holdCover.png" width="2091" height="1930">
-	<SubTexture name="hold cover blue end0000" x="1889" y="2" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover blue end0001" x="328" y="1526" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover blue end0002" x="802" y="284" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover blue end0003" x="278" y="554" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+<TextureAtlas imagePath="holdCover.png" width="2140" height="2137">
+	<SubTexture name="hold cover blue end0000" x="1314" y="1905" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue end0001" x="2" y="1705" width="230" height="214" rotated="true" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue end0002" x="328" y="1526" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue end0003" x="554" y="554" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
 	<SubTexture name="hold cover blue end0004" x="2" y="2" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover blue end0005" x="714" y="1118" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover blue end0006" x="1046" y="284" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover blue0000" x="1745" y="1157" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover blue0001" x="1246" y="1578" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover blue0002" x="1251" y="913" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover blue0003" x="1310" y="1506" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover bluealt end0000" x="1838" y="1157" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover bluealt end0001" x="2" y="1714" width="230" height="214" rotated="true" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover bluealt end0002" x="1366" y="1239" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover bluealt end0003" x="534" y="554" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue end0005" x="358" y="1317" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue end0006" x="2" y="1098" width="354" height="197" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue0000" x="1710" y="768" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue0001" x="1653" y="1202" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue0002" x="234" y="1705" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue0003" x="1717" y="1202" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue2 end0000" x="1314" y="1905" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue2 end0001" x="2" y="1705" width="230" height="214" rotated="true" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue2 end0002" x="328" y="1526" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue2 end0003" x="554" y="554" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue2 end0004" x="2" y="2" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue2 end0005" x="358" y="1317" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue2 end0006" x="2" y="1098" width="354" height="197" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue20000" x="1710" y="768" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue20001" x="1653" y="1202" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue20002" x="234" y="1705" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover blue20003" x="1717" y="1202" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt end0000" x="1910" y="1856" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt end0001" x="1710" y="536" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt end0002" x="893" y="1669" width="265" height="234" rotated="true" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt end0003" x="802" y="2" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
 	<SubTexture name="hold cover bluealt end0004" x="2" y="264" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover bluealt end0005" x="1040" y="1195" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover bluealt end0006" x="1052" y="640" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover bluealt0000" x="234" y="1714" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover bluealt0001" x="1310" y="1576" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover bluealt0002" x="1315" y="913" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover bluealt0003" x="1895" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover green end0000" x="1717" y="536" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover green end0001" x="544" y="1536" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover green end0002" x="1010" y="1404" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover green end0003" x="790" y="554" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt end0005" x="2" y="1496" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt end0006" x="1084" y="284" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt0000" x="1774" y="768" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt0001" x="1930" y="1718" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt0002" x="1801" y="1522" width="74" height="62" rotated="true" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt0003" x="1930" y="1788" width="68" height="62" rotated="true" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt2 end0000" x="1910" y="1856" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt2 end0001" x="1710" y="536" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt2 end0002" x="893" y="1669" width="265" height="234" rotated="true" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt2 end0003" x="802" y="2" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt2 end0004" x="2" y="264" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt2 end0005" x="2" y="1496" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt2 end0006" x="1084" y="284" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt20000" x="1774" y="768" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt20001" x="1930" y="1718" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt20002" x="1801" y="1522" width="74" height="62" rotated="true" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover bluealt20003" x="1930" y="1788" width="68" height="62" rotated="true" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green end0000" x="1801" y="1130" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green end0001" x="1694" y="1856" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green end0002" x="1160" y="1669" width="265" height="234" rotated="true" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green end0003" x="278" y="816" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
 	<SubTexture name="hold cover green end0004" x="278" y="2" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover green end0005" x="1444" y="2" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover green end0006" x="1058" y="2" width="354" height="197" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover green0000" x="1717" y="732" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover green0001" x="1895" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover green0002" x="284" y="1118" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover green0003" x="1913" y="534" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple end0000" x="1895" y="198" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple end00003" x="802" y="2" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple end0001" x="760" y="1536" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple end0002" x="1653" y="2" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple end0004" x="278" y="278" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple end0005" x="1408" y="913" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple end0006" x="1245" y="201" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple0000" x="1781" y="732" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple0001" x="1959" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple0002" x="284" y="1194" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purple0003" x="1959" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt end0000" x="1853" y="732" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt end0001" x="976" y="1671" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt end0002" x="1450" y="654" width="265" height="234" rotated="true" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt end0003" x="2" y="1050" width="280" height="254" rotated="true" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt end0004" x="2" y="526" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt end0005" x="1450" y="328" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt end0006" x="1052" y="996" width="354" height="197" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt0000" x="1717" y="804" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt0001" x="1913" y="604" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt0002" x="1058" y="201" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover purplealt0003" x="1977" y="534" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red end0000" x="1853" y="928" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red end0001" x="1192" y="1671" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red end0002" x="1659" y="269" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red end0003" x="284" y="836" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red end0004" x="540" y="2" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red end0005" x="358" y="1317" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red end0006" x="1251" y="557" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red0000" x="1781" y="804" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red0001" x="2023" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red0002" x="1122" y="201" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover red0003" x="2023" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt end0000" x="1853" y="928" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt end0001" x="1192" y="1671" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt end0002" x="1659" y="269" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt end0003" x="284" y="836" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt end0004" x="540" y="2" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt end0005" x="358" y="1317" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt end0006" x="1251" y="557" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt0000" x="1781" y="804" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt0001" x="2023" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt0002" x="1122" y="201" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover redalt0003" x="2023" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space end0000" x="1840" y="1353" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space end0001" x="1408" y="1506" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space end0002" x="1602" y="1239" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space end0003" x="540" y="836" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space end0004" x="540" y="278" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space end0005" x="2" y="1505" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space end0006" x="2" y="1306" width="354" height="197" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space0000" x="1246" y="1506" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space0001" x="1977" y="604" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space0002" x="1617" y="1157" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover space0003" x="298" y="1758" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow end0000" x="1840" y="1549" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow end0001" x="1624" y="1506" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow end0002" x="1617" y="890" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow end0003" x="796" y="836" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow end0004" x="2" y="788" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow end0005" x="684" y="1327" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow end0006" x="358" y="1118" width="354" height="197" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow0000" x="1246" y="1404" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow0001" x="234" y="1786" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow0002" x="1681" y="1157" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
-	<SubTexture name="hold cover yellow0003" x="362" y="1758" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green end0005" x="913" y="1460" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green end0006" x="1046" y="1104" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green0000" x="1501" y="863" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green0001" x="1994" y="1718" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green0002" x="1565" y="1589" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green0003" x="2000" y="1788" width="68" height="62" rotated="true" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green2 end0000" x="1801" y="1130" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green2 end0001" x="1694" y="1856" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green2 end0002" x="1160" y="1669" width="265" height="234" rotated="true" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green2 end0003" x="278" y="816" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green2 end0004" x="278" y="2" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green2 end0005" x="913" y="1460" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green2 end0006" x="1046" y="1104" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green20000" x="1501" y="863" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green20001" x="1994" y="1718" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green20002" x="1565" y="1589" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover green20003" x="2000" y="1788" width="68" height="62" rotated="true" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus end0000" x="1801" y="1326" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus end0001" x="234" y="1793" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus end0002" x="1427" y="1669" width="265" height="234" rotated="true" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus end0003" x="534" y="836" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus end0004" x="278" y="278" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus end0005" x="1314" y="2" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus end0006" x="2" y="1297" width="354" height="197" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus0000" x="1565" y="863" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus0001" x="2058" y="1718" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus0002" x="1629" y="1589" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover plus0003" x="2070" y="1788" width="68" height="62" rotated="true" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple end0000" x="1930" y="1522" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple end0001" x="2" y="1921" width="230" height="214" rotated="true" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple end0002" x="1565" y="1322" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple end0003" x="790" y="836" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple end0004" x="2" y="526" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple end0005" x="1482" y="211" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple end0006" x="358" y="1118" width="354" height="197" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple0000" x="1910" y="2052" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple0001" x="564" y="1526" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple0002" x="1314" y="211" width="74" height="62" rotated="true" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple0003" x="564" y="1596" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple2 end0000" x="1930" y="1522" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple2 end0001" x="2" y="1921" width="230" height="214" rotated="true" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple2 end0002" x="1565" y="1322" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple2 end0003" x="790" y="836" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple2 end0004" x="2" y="526" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple2 end0005" x="1482" y="211" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple2 end0006" x="358" y="1118" width="354" height="197" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple20000" x="1910" y="2052" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple20001" x="564" y="1526" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple20002" x="1314" y="211" width="74" height="62" rotated="true" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purple20003" x="564" y="1596" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt end0000" x="1889" y="768" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt end0001" x="450" y="1793" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt end0002" x="1694" y="1589" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt end0003" x="802" y="284" width="280" height="254" rotated="true" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt end0004" x="540" y="2" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt end0005" x="1239" y="1460" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt end0006" x="714" y="1118" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt0000" x="1974" y="2052" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt0001" x="564" y="1666" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt0002" x="1390" y="211" width="74" height="62" rotated="true" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt0003" x="1927" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt2 end0000" x="1889" y="768" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt2 end0001" x="450" y="1793" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt2 end0002" x="1694" y="1589" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt2 end0003" x="802" y="284" width="280" height="254" rotated="true" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt2 end0004" x="540" y="2" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt2 end0005" x="1239" y="1460" width="324" height="207" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt2 end0006" x="714" y="1118" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt20000" x="1974" y="2052" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt20001" x="564" y="1666" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt20002" x="1390" y="211" width="74" height="62" rotated="true" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover purplealt20003" x="1927" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red end0000" x="1926" y="536" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red end0001" x="666" y="1800" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red end0002" x="1653" y="863" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red end0003" x="1058" y="2" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red end0004" x="540" y="278" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red end0005" x="1444" y="996" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red end0006" x="1245" y="1104" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red0000" x="2038" y="2052" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red0001" x="1927" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red0002" x="1302" y="996" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red0003" x="1991" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red2 end0000" x="1926" y="536" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red2 end0001" x="666" y="1800" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red2 end0002" x="1653" y="863" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red2 end0003" x="1058" y="2" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red2 end0004" x="540" y="278" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red2 end0005" x="1444" y="996" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red2 end0006" x="1245" y="1104" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red20000" x="2038" y="2052" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red20001" x="1927" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red20002" x="1302" y="996" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover red20003" x="1991" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt end0000" x="1926" y="536" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt end0001" x="666" y="1800" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt end0002" x="1653" y="863" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt end0003" x="1058" y="2" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt end0004" x="540" y="278" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt end0005" x="1444" y="996" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt end0006" x="1245" y="1104" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt0000" x="2038" y="2052" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt0001" x="1927" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt0002" x="1302" y="996" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt0003" x="1991" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt2 end0000" x="1926" y="536" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt2 end0001" x="666" y="1800" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt2 end0002" x="1653" y="863" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt2 end0003" x="1058" y="2" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt2 end0004" x="540" y="278" width="260" height="274" rotated="true" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt2 end0005" x="1444" y="996" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt2 end0006" x="1245" y="1104" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt20000" x="2038" y="2052" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt20001" x="1927" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt20002" x="1302" y="996" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover redalt20003" x="1991" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space end0000" x="1927" y="2" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space end0001" x="882" y="1905" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space end0002" x="1691" y="2" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space end0003" x="810" y="540" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space end0004" x="2" y="788" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space end0005" x="1501" y="537" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space end0006" x="1283" y="284" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space0000" x="1653" y="1130" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space0001" x="1991" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space0002" x="1366" y="996" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space0003" x="2055" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space2 end0000" x="1927" y="2" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space2 end0001" x="882" y="1905" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space2 end0002" x="1691" y="2" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space2 end0003" x="810" y="540" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space2 end0004" x="2" y="788" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space2 end0005" x="1501" y="537" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space2 end0006" x="1283" y="284" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space20000" x="1653" y="1130" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space20001" x="1991" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space20002" x="1366" y="996" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover space20003" x="2055" y="394" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow end0000" x="1927" y="198" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow end0001" x="1098" y="1905" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow end0002" x="1691" y="269" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow end0003" x="1046" y="822" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow end0004" x="278" y="554" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow end0005" x="684" y="1474" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow end0006" x="1302" y="640" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow0000" x="1717" y="1130" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow0001" x="2055" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow0002" x="1444" y="1322" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow0003" x="1066" y="640" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow2 end0000" x="1927" y="198" width="194" height="194" frameX="-83" frameY="-83" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow2 end0001" x="1098" y="1905" width="214" height="230" frameX="-73" frameY="-65" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow2 end0002" x="1691" y="269" width="234" height="265" frameX="-63" frameY="-52" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow2 end0003" x="1046" y="822" width="254" height="280" frameX="-53" frameY="-57" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow2 end0004" x="278" y="554" width="274" height="260" frameX="-43" frameY="-87" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow2 end0005" x="684" y="1474" width="207" height="324" rotated="true" frameX="-13" frameY="-127" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow2 end0006" x="1302" y="640" width="197" height="354" rotated="true" frameX="-3" frameY="-157" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow20000" x="1717" y="1130" width="62" height="70" frameX="-149" frameY="-145" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow20001" x="2055" y="464" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow20002" x="1444" y="1322" width="62" height="74" frameX="-149" frameY="-143" frameWidth="360" frameHeight="360"/>
+	<SubTexture name="hold cover yellow20003" x="1066" y="640" width="62" height="68" frameX="-149" frameY="-146" frameWidth="360" frameHeight="360"/>
 </TextureAtlas>
