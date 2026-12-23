@@ -316,15 +316,13 @@ class CoolUtil
 	}
 
 	public static function addSpecialAnimation(sprite:FlxSprite, anim:String, xmlName:String, defaultXmlName:String, loop:Bool = true, framerate:Int = 24):Bool {
-		var hasAnim = true;
 		if (sprite != null && sprite.animation != null && anim.length > 0 && xmlName.length > 0 && defaultXmlName.length > 0) {
 			sprite.animation.addByPrefix(anim, xmlName, framerate, loop);
-			if (!sprite.animation.exists(anim)) {
-				hasAnim = false;
+			if (xmlName != defaultXmlName && !sprite.animation.exists(anim)) {
 				sprite.animation.addByPrefix(anim, defaultXmlName, framerate, loop);
 			}
 		}
-		return hasAnim;
+		return sprite.animation.exists(anim);
 	}
 
 	public static function alignItem(key:FlxSprite, obj:FlxSprite, alignType:Align = CENTER) {

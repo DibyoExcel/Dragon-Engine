@@ -44,7 +44,6 @@ class ClientPrefs {
 	public static var longNoteAlpha:Float = 0.6;
 	public static var strumsize:Float = 1;
 	public static var clsstrum:Bool = false;
-	public static var fpsStrumAnim:Int = 24;
 	public static var noteSplashAlpha:Float = 0.6;
 	public static var noteSplashesOpt:Bool = true;
 	//mobile setting
@@ -170,7 +169,6 @@ class ClientPrefs {
 		FlxG.save.data.clsstrum = clsstrum;
 		FlxG.save.data.longNoteAlpha = longNoteAlpha;
 		FlxG.save.data.noteSplashAlpha = noteSplashAlpha;
-		FlxG.save.data.fpsStrumAnim = fpsStrumAnim;
 		FlxG.save.data.downScroll = downScroll;
 		FlxG.save.data.middleScroll = middleScroll;
 		FlxG.save.data.opponentStrums = opponentStrums;
@@ -353,9 +351,6 @@ class ClientPrefs {
 		}
 		if(FlxG.save.data.noteSplashAlpha != null) {
 			noteSplashAlpha = FlxG.save.data.noteSplashAlpha;
-		}
-		if(FlxG.save.data.fpsStrumAnim != null) {
-			fpsStrumAnim = FlxG.save.data.fpsStrumAnim;
 		}
 		if(FlxG.save.data.middleScroll != null) {
 			middleScroll = FlxG.save.data.middleScroll;

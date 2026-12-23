@@ -65,15 +65,6 @@ class VisualUISubState extends BaseOptionsMenu
 		option.decimals = 2;
 		addOption(option);
 
-		var option:Option = new Option('Strum FPS',
-			"How Much FPS To Strum Animation(Affected Notesplash Too).",
-			'fpsStrumAnim',
-			'int',
-			24);
-		option.minValue = 5;
-		option.scrollSpeed = 10;
-		addOption(option);
-
 		var option:Option = new Option('Note Size',
 			"How Much Note Size Be(No Pixel Note).",
 			'strumsize',
@@ -290,16 +281,16 @@ class VisualUISubState extends BaseOptionsMenu
 		}
 		for (i in 0...spriteNote.length) {
 			spriteNote[i].frames = fr;
-			spriteNote[i].animation.addByPrefix('idle', 'arrow' + arrowDir[i].toUpperCase(), ClientPrefs.fpsStrumAnim, true);
-			spriteNote[i].animation.addByPrefix('confirm', arrowDir[i].toLowerCase() + ' confirm', ClientPrefs.fpsStrumAnim, true);
+			spriteNote[i].animation.addByPrefix('idle', 'arrow' + arrowDir[i].toUpperCase(), 24, true);
+			spriteNote[i].animation.addByPrefix('confirm', arrowDir[i].toLowerCase() + ' confirm', 24, true);
 			spriteNote[i].animation.play('idle');
 			spriteNote[i].centerOrigin();
 			spriteNote[i].centerOffsets();
 		}
 		for (i in 0...spriteNote_c.length) {
 			spriteNote_c[i].frames = fr;
-			spriteNote_c[i].animation.addByPrefix('idle', noteColor[i].toLowerCase() + "0", ClientPrefs.fpsStrumAnim, true);
-			//spriteNote_c[i].animation.addByPrefix('confirm', arrowDir[i].toLowerCase() + ' confirm', ClientPrefs.fpsStrumAnim, false);
+			spriteNote_c[i].animation.addByPrefix('idle', noteColor[i].toLowerCase() + "0", 24, true);
+			//spriteNote_c[i].animation.addByPrefix('confirm', arrowDir[i].toLowerCase() + ' confirm', 24, false);
 			spriteNote_c[i].animation.play('idle');
 		}
 	}

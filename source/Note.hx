@@ -883,21 +883,23 @@ class Note extends FlxSprite
 	function loadNoteAnims()
 	{
 		var specialAnim = CoolUtil.addSpecialAnimation;
-		var keyCount = EKUtil.colArray.length;
+		var ekColor = EKUtil.colArray;
+		var keyCount = ekColor.length;
 		if (noteData > -1) {
 			var animIndex = EKUtil.getColorIndex(noteData) % keyCount;
-			var colorDef = EKUtil.defaultCol.toLowerCase();
-			var colGet = EKUtil.colArray[animIndex];
+			var colGet = ekColor[animIndex];
+			var indexDef = EKUtil.convertTo4K(animIndex);
+			var colorDef = ekColor[indexDef % keyCount].toLowerCase();
 			if (!isSustainNote) {
 				specialAnim(this, colGet + 'Scroll', colGet + '0', colorDef + '0');
 				specialAnim(this, colGet + 'Scroll_down', colGet + '_DownScroll0', colorDef + '_DownScroll0');
 			} else if (sustainTail) {
-				if (colGet.toLowerCase() == 'purple') {//dont ask why this exist is not even by me
-					specialAnim(this, 'purpleholdend', 'pruple end hold0', colorDef + ' hold end0'); // ?????
-					specialAnim(this, 'purpleholdend_down', 'pruple end hold_DownScroll0', colorDef + ' hold end_DownScroll0'); // ?????
-				}
 				specialAnim(this, colGet + 'holdend', colGet + ' hold end0', colorDef + ' hold end0');
 				specialAnim(this, colGet + 'holdend_down', colGet + ' hold end_DownScroll0', colorDef + ' hold end_DownScroll0');
+				if (colorDef == 'purple' || colGet.toLowerCase() == 'purple') {//purple so weird
+					if (!animation.exists(colGet + 'holdend')) animation.addByPrefix(colGet + 'holdend', 'pruple end hold0', 24);
+					if (!animation.exists(colGet + 'holdend_down')) animation.addByPrefix(colGet + 'holdend', 'pruple end hold_DownScroll0', 24);
+				}
 			} else {
 				specialAnim(this, colGet + 'hold', colGet + ' hold piece0', colorDef + ' hold piece0');
 				specialAnim(this, colGet + 'hold_down', colGet + ' hold piece_DownScroll0', colorDef + ' hold piece_DownScroll0');

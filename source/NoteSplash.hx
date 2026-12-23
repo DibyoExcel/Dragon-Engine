@@ -188,12 +188,14 @@ class NoteSplash extends FlxSprite
 		var colorAnim = col[animIndex];
 		for (i in 1...3) {
 			if (note != null && note.getActualDownscroll()) {
-				CoolUtil.addSpecialAnimation(this, "note" + animIndex + '-' + i, 'note splash '+ colorAnim + ' ' + i + '_DownScroll', 'note splash '+ colorAnim + ' ' + i, false, ClientPrefs.fpsStrumAnim);
+				CoolUtil.addSpecialAnimation(this, "note" + animIndex + '-' + i, 'note splash '+ colorAnim + ' ' + i + '_DownScroll', 'note splash '+ colorAnim + ' ' + i, false, 24);
 			} else {
-				animation.addByPrefix("note" + animIndex + "-" + i, "note splash " + colorAnim + ' ' + i, ClientPrefs.fpsStrumAnim, false);
+				animation.addByPrefix("note" + animIndex + "-" + i, "note splash " + colorAnim + ' ' + i, 24, false);
 			}
-			if (animation != null && !animation.exists("note" + animIndex + '-' + i)) {
-				animation.addByPrefix("note" + animIndex + '-' + i, "note splash " + EKUtil.defaultCol.toLowerCase() + ' ' + i, ClientPrefs.fpsStrumAnim, false);
+			if (!animation.exists("note" + animIndex + '-' + i)) {
+				var defIndex = EKUtil.convertTo4K(animIndex);
+				var defaultAnim = col[defIndex % col.length].toLowerCase();
+				animation.addByPrefix("note" + animIndex + '-' + i, "note splash " + defaultAnim + ' ' + i, 24, false);
 			}
 		}
 	}

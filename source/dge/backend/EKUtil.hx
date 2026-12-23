@@ -10,9 +10,6 @@ import dge.input.device.GamepadControls;
 class EKUtil {
     public static var colArray(default, set):Array<String> = ['purple', 'blue', 'green', 'red', 'space', 'yellow', 'purplealt', 'redalt', 'bluealt', 'purple2', 'blue2', 'green2', 'red2', 'space2', 'yellow2', 'purplealt2', 'redalt2', 'bluealt2', 'plus'];//for color notes
     public static var direction:Array<String> = ['left', 'down', 'up', 'right', 'space', 'leftalt', 'downalt', 'upalt', 'rightalt', 'left2', 'down2', 'up2', 'right2', 'space2', 'leftalt2', 'downalt2', 'upalt2', 'rightalt2', 'plus'];//for direection xml
-    //default anim if not exists
-    public static var defaultCol:String = 'green';
-    public static var defaultDirection:String = 'up';
     //all anim index as name
     public static final L:Int = 0;
     public static final D:Int = 1;
@@ -200,5 +197,15 @@ class EKUtil {
     static function makecontrol(k:Int, dirs:Array<String>):Array<String> {
         var prefix = (k == 4) ? 'note_' : 'note_${k}K_';
         return [for (d in dirs) prefix + d];
+    }
+    //4k noteskin/splashskin/holdskin compability for ek
+    public static function convertTo4K(index:Int):Int {
+        return switch (index) {
+            case LA | L2 | LA2: L;
+            case DA | D2 | DA2: D;
+            case UA | U2 | UA2 | C | C2 | P: U;
+            case RA | R2 | RA2: R;
+            default: index & 4;
+        };
     }
 }

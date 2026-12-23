@@ -49,16 +49,20 @@ class HoldCover extends FlxSprite
         var animIndex = EKUtil.getColorIndex(data) % colors.length;
         var nameColor = colors[animIndex];
         var specialAnim = CoolUtil.addSpecialAnimation;
-        var defaultColor = EKUtil.defaultCol.toLowerCase();
+        var indexDef = EKUtil.convertTo4K(animIndex);
+        var defaultColor = colors[indexDef % colors.length].toLowerCase();
         if (note != null && note.getActualDownscroll()) {
-            specialAnim(this, "hold" + animIndex, "hold cover " + nameColor + '_DownScroll0', "hold cover " + nameColor + '0', false, ClientPrefs.fpsStrumAnim);
-            specialAnim(this, "end" + animIndex, "hold cover " + nameColor + ' end_DownScroll0', "hold cover " + nameColor + ' end0', false, ClientPrefs.fpsStrumAnim);
-            if (animation != null && !animation.exists("hold")) {
-                animation.addByPrefix('hold', "hold cover " + defaultColor + '0', ClientPrefs.fpsStrumAnim);
-            }
+            specialAnim(this, "hold" + animIndex, "hold cover " + nameColor + '_DownScroll0', "hold cover " + nameColor + '0', false, 24);
+            specialAnim(this, "end" + animIndex, "hold cover " + nameColor + ' end_DownScroll0', "hold cover " + nameColor + ' end0', false, 24);
         } else {
-            specialAnim(this, "hold" + animIndex, "hold cover " + nameColor + '0', "hold cover " + defaultColor + '0', false, ClientPrefs.fpsStrumAnim);
-            specialAnim(this, "end" + animIndex, "hold cover " + nameColor + ' end0', "hold cover " + defaultColor + ' end0', false, ClientPrefs.fpsStrumAnim);
+            specialAnim(this, "hold" + animIndex, "hold cover " + nameColor + '0', "hold cover " + defaultColor + '0', false, 24);
+            specialAnim(this, "end" + animIndex, "hold cover " + nameColor + ' end0', "hold cover " + defaultColor + ' end0', false, 24);
+        }
+        if (!animation.exists("hold")) {
+            animation.addByPrefix('hold', "hold cover " + defaultColor + '0', 24);
+        }
+        if (!animation.exists("end")) {
+            animation.addByPrefix('end', "hold cover " + defaultColor + ' end0', 24);
         }
     }
     public function setupThis(x:Float, y:Float, noteData:Int = 0, ?strum:StrumNote, ?note:Note) {//joke name lol

@@ -1840,6 +1840,7 @@ class ChartingState extends MusicBeatState
 		strumLineUpdateY();
 		var mc = EKUtil.getCurrentMania();
 		for (i in 0...mc*3){
+			if (i >= strumLineNotes.length) break;
 			strumLineNotes.members[i].y = strumLine.y;
 		}
 		FlxG.mouse.visible = true;
@@ -2363,6 +2364,7 @@ class ChartingState extends MusicBeatState
 		camPos.y = strumLine.y;
 		var mc = EKUtil.getCurrentMania();
 		for (i in 0...mc*3){
+			if (i >= strumLineNotes.length) break;
 			strumLineNotes.members[i].y = strumLine.y;
 			strumLineNotes.members[i].alpha = FlxG.sound.music.playing ? 1 : 0.35;
 		}

@@ -129,8 +129,8 @@ class BaseOptionsMenu extends MusicBeatSubstate
 			note.scale.set(0.7, 0.7);
 			add(note);
 			note.visible = false;
-			note.animation.addByPrefix('idle', 'arrow' + arrowDir[i].toUpperCase(), ClientPrefs.fpsStrumAnim, true);
-			note.animation.addByPrefix('confirm', arrowDir[i].toLowerCase() + ' confirm', ClientPrefs.fpsStrumAnim, true);
+			note.animation.addByPrefix('idle', 'arrow' + arrowDir[i].toUpperCase(), 24, true);
+			note.animation.addByPrefix('confirm', arrowDir[i].toLowerCase() + ' confirm', 24, true);
 			note.animation.play('idle');
 			spriteNote.push(note);
 		}
@@ -144,7 +144,7 @@ class BaseOptionsMenu extends MusicBeatSubstate
 			note_c.scale.set(0.7, 0.7);
 			add(note_c);
 			note_c.visible = false;
-			note_c.animation.addByPrefix('idle', noteColor[i].toLowerCase() + '0', ClientPrefs.fpsStrumAnim, true);
+			note_c.animation.addByPrefix('idle', noteColor[i].toLowerCase() + '0', 24, true);
 			note_c.animation.play('idle');
 			//FlxTween.tween(note+c, {y : 112}, 1, { ease: FlxEase.quadOut });
 			spriteNote_c.push(note_c);

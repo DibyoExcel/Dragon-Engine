@@ -235,19 +235,21 @@ class StrumNote extends FlxSprite
 		var animIndex = EKUtil.getColorIndex(noteData);
 		var directName = direct[animIndex % direct.length].toLowerCase();
 		var xmlName = 'arrow' + directName.toUpperCase();
-		var colorName = EKUtil.colArray[animIndex & EKUtil.colArray.length];
+		var colArray = EKUtil.colArray;
+		var colorName = colArray[animIndex & colArray.length];
 		var addAnim = CoolUtil.addSpecialAnimation;
-		var defaultColor = EKUtil.defaultCol.toLowerCase();
-		var defaultDirection = EKUtil.defaultDirection.toLowerCase();
-		var staticXMLDef = 'arrow' + defaultDirection;
+		var indexDef = EKUtil.convertTo4K(animIndex);
+		var defaultColor = colArray[indexDef % colArray.length].toLowerCase();
+		var defaultDirection = direct[indexDef % direct.length].toLowerCase();
+		var staticXMLDef = 'arrow' + defaultDirection.toUpperCase();
 		addAnim(this, 'static', xmlName + '0',staticXMLDef + '0');
-		addAnim(this, 'pressed', directName + ' press0', defaultDirection + ' press0', false, ClientPrefs.fpsStrumAnim);
-		addAnim(this, 'confirm', directName + ' confirm0', defaultDirection + ' confirm0', false, ClientPrefs.fpsStrumAnim);
-		addAnim(this, 'notes', colorName + '0', defaultColor + '0', true, ClientPrefs.fpsStrumAnim);
+		addAnim(this, 'pressed', directName + ' press0', defaultDirection + ' press0', false, 24);
+		addAnim(this, 'confirm', directName + ' confirm0', defaultDirection + ' confirm0', false, 24);
+		addAnim(this, 'notes', colorName + '0', defaultColor + '0', true, 24);
 		addAnim(this, 'static_down', xmlName + '_DownScroll0', staticXMLDef + '_DownScroll0');
-		addAnim(this, 'pressed_down', directName + ' press_DownScroll0', defaultDirection + ' press_DownScroll0', false, ClientPrefs.fpsStrumAnim);
-		addAnim(this, 'confirm_down', directName + ' confirm_DownScroll0', defaultDirection + ' confirm_DownScroll0', false, ClientPrefs.fpsStrumAnim);
-		addAnim(this, 'notes_down', colorName + '_DownScroll0', defaultColor + '_DownScroll0', true, ClientPrefs.fpsStrumAnim);
+		addAnim(this, 'pressed_down', directName + ' press_DownScroll0', defaultDirection + ' press_DownScroll0', false, 24);
+		addAnim(this, 'confirm_down', directName + ' confirm_DownScroll0', defaultDirection + ' confirm_DownScroll0', false, 24);
+		addAnim(this, 'notes_down', colorName + '_DownScroll0', defaultColor + '_DownScroll0', true, 24);
 	}
 	
 	@:noCompletion
