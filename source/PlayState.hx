@@ -374,7 +374,7 @@ class PlayState extends MusicBeatState
 	public var mergeHealthColor(default, set):Bool = false;
 	public var oldTransitionNotes:Bool = false;
 	public var fieldNameAsPlayer(get, set):String;//empty as default(auto change the 'playableField' turn into ['value'])
-	public var playableField(default, set):Array<String> = [];//empty as default strums/field
+	public var playableField(default, set):Array<String> = [''];//empty as default strums/field
 	public var showHintPlayableField:Bool = true;
 	public var hintColorStrums:FlxColor = FlxColor.RED;
 	//hitbox
@@ -410,6 +410,10 @@ class PlayState extends MusicBeatState
 	//countdown texture
 	public var countdownTexture:Array<String> = ['ready', 'set', 'go'];
 	public var countdownTexturePixel:Array<String> = ['pixelUI/ready-pixel', 'pixelUI/set-pixel', 'pixelUI/date-pixel'];
+	//health drain thing
+	public var fieldPlayerBotList(default, set):Array<String> = [''];//make not listed playable field into player side
+	public var fieldOptAffectHealth:Bool = true;//for field not listed in `fieldPlayerBotList`
+	public var fieldPlyAffectHealth:Bool = true;//for field listed in `fieldPlayerBotList`
 
 	#if desktop
 	// Discord RPC variables
@@ -3847,14 +3851,13 @@ class PlayState extends MusicBeatState
 					var strumGroup:FlxTypedGroup<StrumNote> = playerStrums;
 					var actualStrum:StrumNote;
 					var noteField = (daNote.fieldTarget != null ? daNote.fieldTarget : '');
-					if (noteField.length > 0) {
+					if (daNote.isCustomField) {
 						if (strumGroupMap.exists(noteField) && notesGroupMap.exists(noteField)) {
 							strumGroup = strumGroupMap.get(noteField);//Geometry Dash Group ID reference?!?
 						} else {
 							daNote.fieldTarget = '';//reset if not found
 						}
 					} else {
-						daNote.fieldTarget = '';
 						if(!daNote.mustPress) {
 							if ((daNote.gfNote || daNote.secondOpponent) && isSecOpt) {
 								strumGroup = gfStrums;
@@ -4012,7 +4015,7 @@ class PlayState extends MusicBeatState
 					//OH HELL NAH
 					if (daNote != null) {//auto move to group in specific variable
 						var noteField = (daNote.fieldTarget != null ? daNote.fieldTarget : '');
-						if (noteField.length > 0 && notesGroupMap.exists(noteField)) {
+						if (daNote.isCustomField && notesGroupMap.exists(noteField)) {
 							var specialGroup = [opponentNotes, playerNotes, gfNotes];
 							for (group in specialGroup) {
 								if (group.members.contains(daNote)) {
@@ -4057,17 +4060,20 @@ class PlayState extends MusicBeatState
 					//epic progammer XD
 					var botCanHit = ((daNote.isSustainNote && (daNote.strumTime + daNote.offsetStrumTime) < Conductor.songPosition + (Conductor.safeZoneOffset * daNote.earlyHitMult)) || (!daNote.isSustainNote && ((daNote.strumTime + daNote.offsetStrumTime) <= Conductor.songPosition))) && ((daNote.strumNote != null && !daNote.strumNote.isLocked) || daNote.strumNote == null);//just be sure bot only hit in perfect time :) and also cant miss when lagging like hell.
 					var noteField = (daNote.fieldTarget != null ? daNote.fieldTarget : '');
-					var fieldCheck = (noteField.length > 0 ? (playableField.length > 0 && playableField.indexOf(noteField) != -1) : daNote.mustPress);
-					var blockHitField = (noteField.length > 0 ? !daNote.blockHit : true);
+					var fieldCheck = (daNote.isCustomField ? playableField.indexOf(noteField) != -1 : daNote.mustPress);
+					var blockHitField = (daNote.isCustomField ? !daNote.blockHit : true);
 					var botP = fieldCheck && !daNote.blockHit;
 					var botO = !fieldCheck && blockHitField;
 					var botplayHit = botP && (cpuControlled || daNote.autoPress);
 					if (!daNote.ignoreNote && !daNote.canFreeze && botCanHit) {
 						if (botO)
 						{
-							opponentNoteHit(daNote);
-						}
-						if(botplayHit) {
+							if (daNote.isCustomField && fieldPlayerBotList.indexOf(noteField) != -1) {
+								goodNoteHit(daNote);
+							} else {
+								opponentNoteHit(daNote);
+							}
+						} else if(botplayHit) {
 							goodNoteHit(daNote);
 						}
 					}
@@ -5089,7 +5095,7 @@ class PlayState extends MusicBeatState
 		//tryna do MS based judgment due to popular demand
 		var daRating:Rating = Conductor.judgeNote(note, noteDiff / playbackRate);
 		var noteField = (note.fieldTarget != null ? note.fieldTarget : '');
-		var isPlayer = (!note.autoPress && ((playableField.length > 0 || noteField.length > 0) ? playableField.indexOf(noteField) != -1 : true));//just add this for managing what should do
+		var isPlayer = (!note.autoPress && (note.isCustomField ? playableField.indexOf(noteField) != -1 : true));//just add this for managing what should do
 		note.ratingMod = daRating.ratingMod;
 		if(!note.ratingDisabled && isPlayer && !cpuControlled) daRating.increase();
 		note.rating = daRating.name;
@@ -5142,28 +5148,19 @@ class PlayState extends MusicBeatState
 		{
 			if(!boyfriend.stunned && generatedMusic && !endingSong)
 			{
-				if (playableField.length < 1) {
-					var spr = playerStrums.members[key%playerStrums.length];
+				for (field in playableField) {//hope works, if not well, rip
+					var spr:StrumNote = null;
+					if (field == '') {
+						spr = playerStrums.members[key%playerStrums.length];
+					} else {
+						if (strumGroupMap.exists(field)) {
+							spr = strumGroupMap.get(field).members[key%strumGroupMap.get(field).length];//if field is not empty string, it will be treated as the custom strum field with the same name as the field
+						}
+					}
 					if(spr != null && !spr.isLocked)
 					{
 						spr.playAnim('pressed');
 						spr.resetAnim = 0;
-					}
-				} else {
-					for (field in playableField) {//hope works, if not well, rip
-						var spr:StrumNote = null;
-						if (field == '') {
-							spr = playerStrums.members[key%playerStrums.length];
-						} else {
-							if (strumGroupMap.exists(field)) {
-								spr = strumGroupMap.get(field).members[key%strumGroupMap.get(field).length];//if field is not empty string, it will be treated as the custom strum field with the same name as the field
-							}
-						}
-						if(spr != null && !spr.isLocked)
-						{
-							spr.playAnim('pressed');
-							spr.resetAnim = 0;
-						}
 					}
 				}
 				//more accurate hit time for the ratings?
@@ -5249,28 +5246,19 @@ class PlayState extends MusicBeatState
 	private function keyReleaseHandler(key:Int) {
 		if(!cpuControlled && startedCountdown && !paused && key > -1)
 		{
-			if (playableField.length < 1) {
-				var spr = playerStrums.members[key%playerStrums.length];
+			for (field in playableField) {//hope works, if not well, rip
+				var spr:StrumNote = null;
+				if (field == '') {
+					spr = playerStrums.members[key%playerStrums.length];
+				} else {
+					if (strumGroupMap.exists(field)) {
+						spr = strumGroupMap.get(field).members[key%strumGroupMap.get(field).length];//if field is not empty string, it will be treated as the custom strum field with the same name as the field
+					}
+				}
 				if(spr != null && !spr.isLocked)
 				{
 					spr.playAnim('static');
 					spr.resetAnim = 0;
-				}
-			} else {
-				for (field in playableField) {//hope works, if not well, rip
-					var spr:StrumNote = null;
-					if (field == '') {
-						spr = playerStrums.members[key%playerStrums.length];
-					} else {
-						if (strumGroupMap.exists(field)) {
-							spr = strumGroupMap.get(field).members[key%strumGroupMap.get(field).length];//if field is not empty string, it will be treated as the custom strum field with the same name as the field
-						}
-					}
-					if(spr != null && !spr.isLocked)
-					{
-						spr.playAnim('static');
-						spr.resetAnim = 0;
-					}
 				}
 			}
 			callOnLuas('onKeyRelease', [key]);
@@ -5286,9 +5274,9 @@ class PlayState extends MusicBeatState
 		if (daNote == null) return false;
 		
 		var noteField = (daNote.fieldTarget != null ? daNote.fieldTarget : '');
-		var fieldCheck:Bool = noteField.length > 0 ? (playableField.length > 0 && playableField.indexOf(noteField) != -1) : daNote.mustPress;
+		var fieldCheck:Bool = daNote.isCustomField ? playableField.indexOf(noteField) != -1 : daNote.mustPress;
 		var allowedPress = fieldCheck && !daNote.blockHit;
-		if (!daNote.mustPress && noteField.length < 1) allowedPress = fieldCheck && !daNote.ignoreNote;//epic coder
+		if (!daNote.mustPress && !daNote.isCustomField) allowedPress = fieldCheck && !daNote.ignoreNote;//epic coder
 
         var basicChecks:Bool =
             daNote.canBeHit &&
@@ -5560,7 +5548,7 @@ class PlayState extends MusicBeatState
 	function opponentNoteHit(note:Note):Void
 		{
 			if (!note.hitByOpponent && !note.wasGoodHit) {
-				if (healthdrain) {
+				if (healthdrain && ((note.isCustomField && fieldOptAffectHealth) || !note.isCustomField)) {
 					if (health > note.hitHealth * healthDrainMult) {
 						health -= note.hitHealth * healthDrainMult;
 					} else {
@@ -5635,8 +5623,8 @@ class PlayState extends MusicBeatState
 				if (note.playStrumAnim && !note.fakeNoHit && !ClientPrefs.clsstrum) {
 					StrumPlayAnim(time, note);
 				}
-				var noteField = (note.fieldTarget != null ? note.fieldTarget : '');
-				if (noteField.length > 0) {
+				if (note.isCustomField) {
+					var noteField = (note.fieldTarget != null ? note.fieldTarget : '');
 					callOnLuas('fieldNoteHit', [noteField, notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
 				} else {
 					callOnLuas('opponentNoteHit', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
@@ -5663,7 +5651,7 @@ class PlayState extends MusicBeatState
 			if (!note.isSustainNote && ((note.sustainLength+((note.strumTime+note.offsetStrumTime)-Conductor.songPosition))/1000)+note.holdCoverDelaySplash > 0 && (note.tail != null && note.tail.length > 0)) {
 				var groupTarget = grpHoldCover;
 				var noteField = (note.fieldTarget != null ? note.fieldTarget : '');
-				if (noteField.length > 0 && holdCoverGroupMap.exists(noteField)) {
+				if (note.isCustomField && holdCoverGroupMap.exists(noteField)) {
 					groupTarget = holdCoverGroupMap.get(noteField);
 				} else if (!note.mustPress) {
 					groupTarget = grpHoldCoverOpt;
@@ -5698,7 +5686,7 @@ class PlayState extends MusicBeatState
 		if (!note.wasGoodHit)
 		{
 			var noteField = (note.fieldTarget != null ? note.fieldTarget : '');
-			if((cpuControlled || note.autoPress/**forgot autoPress to ignore the deadlist note**/ || (playableField.length < 1 ? noteField.length > 0 : playableField.indexOf(noteField) == -1)) && ((note.ignoreNote || note.canFreeze) || note.hitCausesMiss)) return;
+			if((cpuControlled || note.autoPress/**forgot autoPress to ignore the deadlist note**/ || (note.isCustomField && playableField.indexOf(noteField) == -1)) && ((note.ignoreNote || note.canFreeze) || note.hitCausesMiss)) return;
 
 			if ((ClientPrefs.hitsoundVolume > 0 && !note.hitsoundDisabled) || note.forceHitsound)
 			{
@@ -5739,7 +5727,7 @@ class PlayState extends MusicBeatState
 				
 				popUpScore(note);
 			}
-			health += note.hitHealth * healthGain;//help
+			if ((note.isCustomField && fieldPlyAffectHealth) || !note.isCustomField) health += note.hitHealth * healthGain;
 
 
 			if(!note.noAnimation) {
@@ -5771,7 +5759,7 @@ class PlayState extends MusicBeatState
 					}
 				}
 			}
-			if(cpuControlled) {
+			if(cpuControlled || note.autoPress || (note.isCustomField && playableField.indexOf(noteField) == -1)) {
 				var time:Float = 0.2;
 				if (note.strumNote != null) {
 					time = note.strumNote.resetTime;
@@ -5793,41 +5781,18 @@ class PlayState extends MusicBeatState
 					StrumPlayAnim(time, note);
 				}
 			} else {
-				if (note.autoPress || (playableField.length < 1 ? noteField.length > 0 : playableField.indexOf(noteField) == -1)) {
-					var time:Float = 0.2;
-					if (note.strumNote != null) {
-						time = note.strumNote.resetTime;
-					}
-					if (note.resetTimeStrumAnim > 0) {
-						time = note.resetTimeStrumAnim;
-					}
-					if(note.isSustainNote && !note.animation.curAnim.name.endsWith('end')) {
-						var timeAdd = 0.2;
-						if (note.strumNote != null) {
-							timeAdd = note.strumNote.resetTime;
-						}
-						if (note.resetTimeStrumAnim > 0) {
-							timeAdd = note.resetTimeStrumAnim;
-						}
-						time += timeAdd;
-					}
-					if (note.playStrumAnim && !note.fakeNoHit && !ClientPrefs.clsstrum) {
-						StrumPlayAnim(time, note);
-					}
-				} else {
-					var spr = note.strumNote;
-					if(spr != null)
-					{
-						if (note.playStrumAnim  && !note.fakeNoHit) {
-							spr.playAnim(note.animConfirm == null || note.animConfirm.length < 1 ? (spr.animConfirm == null || spr.animConfirm.length < 1 ? 'confirm' : spr.animConfirm) : note.animConfirm, true, note.isSustainNote, note);
-						}
+				var spr = note.strumNote;
+				if(spr != null)
+				{
+					if (note.playStrumAnim  && !note.fakeNoHit) {
+						spr.playAnim(note.animConfirm == null || note.animConfirm.length < 1 ? (spr.animConfirm == null || spr.animConfirm.length < 1 ? 'confirm' : spr.animConfirm) : note.animConfirm, true, note.isSustainNote, note);
 					}
 				}
 			}
 			var isSus:Bool = note.isSustainNote; //GET OUT OF MY HEAD, GET OUT OF MY HEAD, GET OUT OF MY HEAD
 			var leData:Int = Math.round(Math.abs(note.noteData));
 			var leType:String = note.noteType;
-			if (noteField.length > 0) {
+			if (note.isCustomField) {
 				callOnLuas('fieldNoteHit', [noteField, notes.members.indexOf(note), leData, leType, isSus]);
 			} else {
 				callOnLuas('goodNoteHit', [notes.members.indexOf(note), leData, leType, isSus]);
@@ -5886,7 +5851,7 @@ class PlayState extends MusicBeatState
 		if (note != null) {
 			var noteField = (note.fieldTarget != null ? note.fieldTarget : '');
 			var groupTarget = grpNoteSplashes;
-			if (noteField.length > 0 && noteSplashGroupMap.exists(noteField)) {
+			if (note.isCustomField && noteSplashGroupMap.exists(noteField)) {
 				groupTarget = noteSplashGroupMap.get(noteField);
 			} else if (!note.mustPress) {//opps forgot add to notesplash opponent group lmao
 				groupTarget = grpNoteSplashesOpt;
@@ -6868,36 +6833,27 @@ class PlayState extends MusicBeatState
 		var ret:Dynamic = callOnLuas('onFieldHint', [value], false);//i can say able to modified build in(or disable)
 		if(ret != FunkinLua.Function_Stop) {
 			if (playableField != value) {
-				if (value == null) value = [''];
+				if (value == null || value.length < 1) value = [''];
 				playableField = value;
 				if (showHintPlayableField) {
-					if (playableField.length > 0) {
-						for (field in playableField) {
-							if (field == null) continue;
-							if (field == '') {
-								var strumTarget = playerStrums;
-								if (strumTarget != null) {
-									for (spr in strumTarget.members) {
-										spr.fieldHintAlpha = 1;
-									}
-								}
-							} else {
-								var strumTarget = null;
-								if (strumGroupMap.exists(field)) {
-									strumTarget = strumGroupMap.get(field);								
-								}
-								if (strumTarget != null) {
-									for (spr in strumTarget.members) {
-										spr.fieldHintAlpha = 1;
-									}
+					for (field in playableField) {
+						if (field == null) continue;
+						if (field == '') {
+							var strumTarget = playerStrums;
+							if (strumTarget != null) {
+								for (spr in strumTarget.members) {
+									spr.fieldHintAlpha = 1;
 								}
 							}
-						}
-					} else {
-						var strumTarget = playerStrums;
-						if (strumTarget != null) {
-							for (spr in strumTarget.members) {
-								spr.fieldHintAlpha = 1;
+						} else {
+							var strumTarget = null;
+							if (strumGroupMap.exists(field)) {
+								strumTarget = strumGroupMap.get(field);								
+							}
+							if (strumTarget != null) {
+								for (spr in strumTarget.members) {
+									spr.fieldHintAlpha = 1;
+								}
 							}
 						}
 					}
@@ -7061,5 +7017,12 @@ class PlayState extends MusicBeatState
 			return '2';
 		}
 		return name;
+	}
+	private function set_fieldPlayerBotList(value:Array<String>):Array<String> {
+		if (value != fieldPlayerBotList) {
+			if (value.length <= 0 || value == null) value = [''];
+			fieldPlayerBotList = value;
+		}
+		return value;
 	}
 }

@@ -277,17 +277,14 @@ class FlxAnimationController implements IFlxDestroyable
 	 */
 	public function addByNames(Name:String, FrameNames:Array<String>, FrameRate:Int = 30, Looped:Bool = true, FlipX:Bool = false, FlipY:Bool = false):Void
 	{
-		if (_sprite.frames != null)
-		{
-			var indices:Array<Int> = new Array<Int>();
-			byNamesHelper(indices, FrameNames); // finds frames and appends them to the blank array
+		if (_sprite.frames == null) return;
+		var indices:Array<Int> = [];
+		byNamesHelper(indices, FrameNames); // finds frames and appends them to the blank array
 
-			if (indices.length > 0)
-			{
-				var anim = new FlxAnimation(this, Name, indices, FrameRate, Looped, FlipX, FlipY);
-				_animations.set(Name, anim);
-			}
-		}
+		if (indices.length <= 0) return;
+
+		var anim = new FlxAnimation(this, Name, indices, FrameRate, Looped, FlipX, FlipY);
+		_animations.set(Name, anim);
 	}
 
 	/**
@@ -329,18 +326,15 @@ class FlxAnimationController implements IFlxDestroyable
 	public function addByStringIndices(Name:String, Prefix:String, Indices:Array<String>, Postfix:String, FrameRate:Int = 30, Looped:Bool = true,
 			FlipX:Bool = false, FlipY:Bool = false):Void
 	{
-		if (_sprite.frames != null)
-		{
-			var frameIndices:Array<Int> = new Array<Int>();
-			// finds frames and appends them to the blank array
-			byStringIndicesHelper(frameIndices, Prefix, Indices, Postfix);
+		if (_sprite.frames == null) return;
 
-			if (frameIndices.length > 0)
-			{
-				var anim:FlxAnimation = new FlxAnimation(this, Name, frameIndices, FrameRate, Looped, FlipX, FlipY);
-				_animations.set(Name, anim);
-			}
-		}
+		var frameIndices:Array<Int> = [];
+		// finds frames and appends them to the blank array
+		byStringIndicesHelper(frameIndices, Prefix, Indices, Postfix);
+
+		if (frameIndices.length <= 0) return;
+		var anim:FlxAnimation = new FlxAnimation(this, Name, frameIndices, FrameRate, Looped, FlipX, FlipY);
+		_animations.set(Name, anim);
 	}
 
 	/**
@@ -385,18 +379,16 @@ class FlxAnimationController implements IFlxDestroyable
 	public function addByIndices(Name:String, Prefix:String, Indices:Array<Int>, Postfix:String, FrameRate:Int = 30, Looped:Bool = true, FlipX:Bool = false,
 			FlipY:Bool = false):Void
 	{
-		if (_sprite.frames != null)
-		{
-			var frameIndices:Array<Int> = new Array<Int>();
-			// finds frames and appends them to the blank array
-			byIndicesHelper(frameIndices, Prefix, Indices, Postfix);
+		if (_sprite.frames == null) return;
 
-			if (frameIndices.length > 0)
-			{
-				var anim:FlxAnimation = new FlxAnimation(this, Name, frameIndices, FrameRate, Looped, FlipX, FlipY);
-				_animations.set(Name, anim);
-			}
-		}
+		var frameIndices:Array<Int> = [];
+		// finds frames and appends them to the blank array
+		byIndicesHelper(frameIndices, Prefix, Indices, Postfix);
+
+		if (frameIndices.length <= 0) return;
+
+		var anim:FlxAnimation = new FlxAnimation(this, Name, frameIndices, FrameRate, Looped, FlipX, FlipY);
+		_animations.set(Name, anim);
 	}
 
 	/**
@@ -469,11 +461,11 @@ class FlxAnimationController implements IFlxDestroyable
 
 		var animFrames:Array<FlxFrame> = [];
 		findByPrefix(animFrames, Prefix);
-		if (animFrames.length == 0) return;
+		if (animFrames.length <= 0) return;
 
 		var frameIndices:Array<Int> = [];
 		byPrefixHelper(frameIndices, animFrames, Prefix);
-		if (frameIndices.length == 0) return;
+		if (frameIndices.length <= 0) return;
 
 		var anim:FlxAnimation = new FlxAnimation(this, Name, frameIndices, FrameRate, Looped, FlipX, FlipY);
 		_animations.set(Name, anim);
@@ -523,6 +515,12 @@ class FlxAnimationController implements IFlxDestroyable
 	 */
 	public function play(AnimName:String, Force:Bool = false, Reversed:Bool = false, Frame:Int = 0):Void
 	{
+		if (AnimName == null || _animations.get(AnimName) == null)
+		{
+			FlxG.log.warn("No animation called \"" + AnimName + "\"");
+			return;
+		}
+
 		if (AnimName == null)
 		{
 			if (_curAnim != null)
@@ -530,12 +528,6 @@ class FlxAnimationController implements IFlxDestroyable
 				_curAnim.stop();
 			}
 			_curAnim = null;
-		}
-
-		if (AnimName == null || _animations.get(AnimName) == null)
-		{
-			FlxG.log.warn("No animation called \"" + AnimName + "\"");
-			return;
 		}
 
 		var oldFlipX:Bool = false;

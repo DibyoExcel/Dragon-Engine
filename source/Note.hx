@@ -267,7 +267,6 @@ class Note extends FlxSprite
 	public var animConfirm:String = '';//static, confirm, notes, pressed
 	//end of strum anim when hit
 	//custom field
-	public var customField:Bool = false;//info this become unused
 	public var fieldTarget:String = '';//warning if not exist it might set 'customField' to false(hopefully)
 	public var isCustomField(get, never):Bool;//return `true` if `targetField` is not empty or null string or else will `false`
 	//end of custom field
