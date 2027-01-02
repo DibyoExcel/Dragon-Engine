@@ -27,13 +27,12 @@ class MenuItem extends FlxSpriteGroup {
         add(iconPanel);
         songPanel = new NinesliceSprite(iconPanel.x + iconPanel.width + 25, 0, Std.int(870*(FlxG.width/1280)), 150, texture);
         add(songPanel);
-        if (icon != null || icon.length > 0) {
-            this.icon = new HealthIcon(icon);
-            this.icon.setGraphicSize(105, 105);
-            this.icon.updateHitboxNoOffset();
-            CoolUtil.alignItem(iconPanel, this.icon);
-            add(this.icon);
-        }
+        this.icon = new HealthIcon(icon);
+        this.icon.setGraphicSize(105, 105);
+        this.icon.updateHitboxNoOffset();
+        CoolUtil.alignItem(iconPanel, this.icon);
+        this.icon.visible = (icon != null && icon.length > 0);
+        add(this.icon);
         songName = new FlxText(0, 0, 0, title.toUpperCase(), 60);
         songName.setFormat(Paths.font('vcr.ttf'), 60, (ClientPrefs.darkmode ? FlxColor.WHITE : FlxColor.BLACK), LEFT);
         cutText(songName, title.toUpperCase(), songPanel.width-40);
@@ -74,11 +73,11 @@ class MenuItem extends FlxSpriteGroup {
         y = (targetY * distancePerItem.y) + startPoint.y;
     }
     public function changeIcon(char:String) {
-        if (icon == null) return;
         icon.changeIcon(char);
         icon.setGraphicSize(105, 105);
         icon.updateHitboxNoOffset();
         CoolUtil.alignItem(iconPanel, icon);
+        this.icon.visible = (char != null && char.length > 0);
     }
     public function changeTexture(tex:String) {
         if (iconPanel != null) iconPanel.texture = tex;

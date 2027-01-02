@@ -15,6 +15,7 @@ class CacheTools {
     public static var cacheAtlas:Map<String, FlxAtlasFrames> = new Map();
     public static var cachePackerAtlas:Map<String, FlxAtlasFrames> = new Map();
     public static var cacheText:Map<String, String> = new Map();
+    public static var errorTex:Map<String, FlxGraphic> = new Map();
 
     public static function clearCache():Void {
         jsonParse = new Map();
@@ -23,5 +24,6 @@ class CacheTools {
         cacheAtlas = new Map();
         cachePackerAtlas = new Map();
         cacheText = new Map();
+        errorTex = new Map();
     }
 }

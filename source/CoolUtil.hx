@@ -18,6 +18,7 @@ import flixel.FlxSprite;
 import flixel.FlxG;
 import flixel.input.keyboard.FlxKey;
 import flixel.input.gamepad.FlxGamepadInputID;
+import dge.backend.CacheTools;
 
 using StringTools;
 
@@ -284,16 +285,20 @@ class CoolUtil
 	
 	public static function makeCheckerboardGraphic(width:Int = 100, height:Int = 100, size:Int = 50, color1:Int = 0x000000, color2:Int = 0xff0000):FlxGraphic
 	{
-		var bitmapData:BitmapData = new BitmapData(width, height, false);
-		for (y in 0...height)
-		{
-			for (x in 0...width)
+		//lol error texture got cached
+		if (!CacheTools.errorTex.exists(width + 'x' + height + 'x' + size + 'x' + color1 + 'x' + color2)) {
+			var bitmapData:BitmapData = new BitmapData(width, height, false);
+			for (y in 0...height)
 			{
-				var isColor1:Bool = (Std.int(x / size) + Std.int(y / size)) % 2 == 0;
-				bitmapData.setPixel(x, y, if (isColor1) color1 else color2);
+				for (x in 0...width)
+				{
+					var isColor1:Bool = (Std.int(x / size) + Std.int(y / size)) % 2 == 0;
+					bitmapData.setPixel(x, y, if (isColor1) color1 else color2);
+				}
 			}
+			CacheTools.errorTex.set(width + 'x' + height + 'x' + size + 'x' + color1 + 'x' + color2, FlxGraphic.fromBitmapData(bitmapData));
 		}
-		return FlxGraphic.fromBitmapData(bitmapData);
+		return CacheTools.errorTex.get(width + 'x' + height + 'x' + size + 'x' + color1 + 'x' + color2);
 	}
 
 	public static function hexStringToColor(hex:String = 'FFFFFF'):Int {

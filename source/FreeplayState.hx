@@ -138,28 +138,6 @@ class FreeplayState extends MusicBeatState
 				songPanel.targetY = i - curSelected;
 				songPanel.snapToPosition();
 				grpSongs.add(songPanel);
-				/*var songText:Alphabet = new Alphabet(90, 320, songs[i].songName, true);
-				songText.isMenuItem = true;
-				songText.targetY = i - curSelected;
-				grpSongs.add(songText);
-	
-				var maxWidth = 980*(FlxG.width/1280);//adapt any resolution ig
-				if (songText.width > maxWidth)
-				{
-					songText.scaleX = maxWidth / songText.width;
-				}
-				songText.snapToPosition();
-	
-				var icon:HealthIcon = new HealthIcon(songs[i].songCharacter);
-				icon.sprTracker = songText;
-	
-				// using a FlxGroup is too much fuss!
-				iconArray.push(icon);
-				add(icon);
-	
-				// songText.x += 40;
-				// DONT PUT X IN THE FIRST PARAMETER OF new ALPHABET() !!
-				// songText.screenCenter(X);*/
 			}
 			WeekData.setDirectoryFromWeek();
 	

@@ -18,52 +18,56 @@ class NinesliceSprite extends FlxSpriteGroup
     private var BM:FlxSprite;
     private var BR:FlxSprite;
 
-    private var CORNER_WIDTH:Int = 45;
+    private final CORNER_WIDTH:Int = 45;
 
     public var texture(default, set):String = null;
+
+    private final checkImage = [ 
+        'top_left', 'top_middle', 'top_right',
+        'middle_left', 'center', 'middle_right',
+        'bottom_left', 'bottom_middle', 'bottom_right'
+    ];
+    
     public function new(x:Float, y:Float, width:Int = 100, height:Int = 100, ?texture:String = '') {
         super(x, y);
-        if (texture == null || texture.length < 1) texture = 'ui/nineslice';
-        while (texture.endsWith('/')) {
-            texture = texture.substr(0, texture.length-1);
-        }
+        this.texture = texture;
         if (width < CORNER_WIDTH * 2) width = CORNER_WIDTH * 2;
         if (height < CORNER_WIDTH * 2) height = CORNER_WIDTH * 2;
         //damn i fucked up
-        TL = new FlxSprite(0, 0).loadGraphic(Paths.image(texture + '/top_left'));
+        TL = new FlxSprite(0, 0).loadGraphic(Paths.image(this.texture + '/top_left'));
         TL.setGraphicSize(CORNER_WIDTH, CORNER_WIDTH);
         TL.updateHitbox();
         add(TL);
         var subCorner = (CORNER_WIDTH*2);
-        TM = new FlxSprite(TL.x + CORNER_WIDTH, TL.y).loadGraphic(Paths.image(texture + '/top_middle'));
+        TM = new FlxSprite(TL.x + CORNER_WIDTH, TL.y).loadGraphic(Paths.image(this.texture + '/top_middle'));
         TM.setGraphicSize(width - subCorner, CORNER_WIDTH);
         TM.updateHitbox();
         add(TM);
-        TR = new FlxSprite(TL.x + width - CORNER_WIDTH, TL.y).loadGraphic(Paths.image(texture + '/top_right'));
+        TR = new FlxSprite(TL.x + width - CORNER_WIDTH, TL.y).loadGraphic(Paths.image(this.texture + '/top_right'));
         TR.setGraphicSize(CORNER_WIDTH, CORNER_WIDTH);
         TR.updateHitbox();
         add(TR);
-        ML = new FlxSprite(TL.x, TL.y + CORNER_WIDTH).loadGraphic(Paths.image(texture + '/middle_left'));
+        ML = new FlxSprite(TL.x, TL.y + CORNER_WIDTH).loadGraphic(Paths.image(this.texture + '/middle_left'));
         ML.setGraphicSize(CORNER_WIDTH, height - subCorner);
         ML.updateHitbox();
         add(ML);
-        C = new FlxSprite(TL.x + CORNER_WIDTH, TL.y + CORNER_WIDTH).loadGraphic(Paths.image(texture + '/center'));
+        C = new FlxSprite(TL.x + CORNER_WIDTH, TL.y + CORNER_WIDTH).loadGraphic(Paths.image(this.texture + '/center'));
         C.setGraphicSize(width - subCorner, height - subCorner);
         C.updateHitbox();
         add(C);
-        MR = new FlxSprite(TL.x + width - CORNER_WIDTH, TL.y + CORNER_WIDTH).loadGraphic(Paths.image(texture + '/middle_right'));
+        MR = new FlxSprite(TL.x + width - CORNER_WIDTH, TL.y + CORNER_WIDTH).loadGraphic(Paths.image(this.texture + '/middle_right'));
         MR.setGraphicSize(CORNER_WIDTH, height - subCorner);
         MR.updateHitbox();
         add(MR);
-        BL = new FlxSprite(TL.x, TL.y + height - CORNER_WIDTH).loadGraphic(Paths.image(texture + '/bottom_left'));
+        BL = new FlxSprite(TL.x, TL.y + height - CORNER_WIDTH).loadGraphic(Paths.image(this.texture + '/bottom_left'));
         BL.setGraphicSize(CORNER_WIDTH, CORNER_WIDTH);
         BL.updateHitbox();
         add(BL);
-        BM = new FlxSprite(TL.x + CORNER_WIDTH, TL.y + height - CORNER_WIDTH).loadGraphic(Paths.image(texture + '/bottom_middle'));
+        BM = new FlxSprite(TL.x + CORNER_WIDTH, TL.y + height - CORNER_WIDTH).loadGraphic(Paths.image(this.texture + '/bottom_middle'));
         BM.setGraphicSize(width - subCorner, CORNER_WIDTH);
         BM.updateHitbox();
         add(BM);
-        BR = new FlxSprite(TL.x + width - CORNER_WIDTH, TL.y + height - CORNER_WIDTH).loadGraphic(Paths.image(texture + '/bottom_right'));
+        BR = new FlxSprite(TL.x + width - CORNER_WIDTH, TL.y + height - CORNER_WIDTH).loadGraphic(Paths.image(this.texture + '/bottom_right'));
         BR.setGraphicSize(CORNER_WIDTH, CORNER_WIDTH);
         BR.updateHitbox();
         add(BR);
@@ -118,17 +122,25 @@ class NinesliceSprite extends FlxSpriteGroup
             while (value.endsWith('/')) {
                 value = value.substr(0, value.length-1);
             }
-            var size = [ Std.int(width), Std.int(height) ];
+            for (i in checkImage) {//checking to be sure the texture is exists to prevent sprite stop load
+                if (Paths.image(value + '/' + i) == null) {
+                    value = 'ui/nineslice';
+                    break;
+                }
+            }
             texture = value;
-            TL.loadGraphic(Paths.image(texture + '/top_left'));
-            TM.loadGraphic(Paths.image(texture + '/top_middle'));
-            TR.loadGraphic(Paths.image(texture + '/top_right'));
-            ML.loadGraphic(Paths.image(texture + '/middle_left'));
-            C.loadGraphic(Paths.image(texture + '/center'));
-            MR.loadGraphic(Paths.image(texture + '/middle_right'));
-            BL.loadGraphic(Paths.image(texture + '/bottom_left'));
-            BM.loadGraphic(Paths.image(texture + '/bottom_middle'));
-            BR.loadGraphic(Paths.image(texture + '/bottom_right'));
+            var size = [ Std.int(width), Std.int(height) ];
+            if (TL != null) TL.loadGraphic(Paths.image(texture + '/top_left'));
+            if (TM != null) TM.loadGraphic(Paths.image(texture + '/top_middle'));
+            if (TR != null) TR.loadGraphic(Paths.image(texture + '/top_right'));
+
+            if (ML != null) ML.loadGraphic(Paths.image(texture + '/middle_left'));
+            if (C != null) C.loadGraphic(Paths.image(texture + '/center'));
+            if (MR != null) MR.loadGraphic(Paths.image(texture + '/middle_right'));
+
+            if (BL != null) BL.loadGraphic(Paths.image(texture + '/bottom_left'));
+            if (BM != null) BM.loadGraphic(Paths.image(texture + '/bottom_middle'));
+            if (BR != null) BR.loadGraphic(Paths.image(texture + '/bottom_right'));
 
             resize(size[0], size[1]);
         }
